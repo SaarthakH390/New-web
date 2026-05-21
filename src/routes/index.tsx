@@ -300,7 +300,7 @@ function About() {
           A QUIET <span className="text-stroke">OBSESSION</span> WITH HOW THINGS FEEL.
         </motion.h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-14 items-start">
+        <div id="about" className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-14 items-start">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -331,9 +331,9 @@ function About() {
           </motion.div>
 
           <div className="md:col-span-7 md:col-start-6 space-y-8 text-base md:text-lg leading-relaxed text-muted-foreground">
-            <p>I'm Saarthak — a 17-year-old designer from Mumbai. I work on brand identity, visual systems, and digital experiences that try to feel something instead of just look like something.</p>
-            <p>My work sits between branding, editorial, motion, and the quieter parts of the internet. I care about <span className="text-foreground">restraint, atmosphere, and the small details</span> that make an identity stay with you.</p>
-            <p>I'm drawn to cinema, typography, and the kind of design that doesn't shout. The goal is simple: build identities that feel intentional, calm, and human.</p>
+            <p>I'm Saarthak — a 17-year-old <span className="text-foreground">brand identity designer and graphic designer</span> based in Mumbai. I work on visual identities, logo systems, and experimental web experiences that try to feel something instead of just look like something.</p>
+            <p>My practice sits between branding, editorial, motion, and the quieter parts of the internet. I care about <span className="text-foreground">restraint, atmosphere, and the small details</span> that make an identity stay with you — cinematic brand design, modern branding, and visual systems built with intention.</p>
+            <p>I work with founders, studios, and personal brands as a freelance designer — building identities that feel intentional, calm, and human.</p>
             <div className="pt-4">
               <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-foreground/40 mb-3">currently working on</div>
               <ul className="space-y-1 text-foreground font-mono text-sm">
