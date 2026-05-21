@@ -300,7 +300,7 @@ function About() {
           A QUIET <span className="text-stroke">OBSESSION</span> WITH HOW THINGS FEEL.
         </motion.h2>
 
-        <div id="about" className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-14 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-14 items-start">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
