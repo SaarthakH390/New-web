@@ -250,12 +250,13 @@ function FloatingKeyword({ word, i }: { word: string; i: number }) {
 
 function About() {
   return (
-    <section id="about" className="relative py-32 md:py-48 px-5 md:px-10">
+    <section id="about" aria-labelledby="about-heading" className="relative py-32 md:py-48 px-5 md:px-10">
       <div className="max-w-[1600px] mx-auto">
         <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground mb-8">
           / 002 — identity
         </div>
         <motion.h2
+          id="about-heading"
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -296,9 +297,9 @@ function About() {
           </motion.div>
 
           <div className="md:col-span-7 md:col-start-6 space-y-8 text-base md:text-lg leading-relaxed text-muted-foreground">
-            <p>I'm Saarthak — a 17-year-old designer from Mumbai. I work on brand identity, visual systems, and digital experiences that try to feel something instead of just look like something.</p>
-            <p>My work sits between branding, editorial, motion, and the quieter parts of the internet. I care about <span className="text-foreground">restraint, atmosphere, and the small details</span> that make an identity stay with you.</p>
-            <p>I'm drawn to cinema, typography, and the kind of design that doesn't shout. The goal is simple: build identities that feel intentional, calm, and human.</p>
+            <p>I'm Saarthak — a 17-year-old <span className="text-foreground">brand identity designer and graphic designer from Mumbai</span>. I work on visual identity systems, experimental web design, and cinematic digital experiences that try to feel something instead of just look like something.</p>
+            <p>My practice sits between modern branding, editorial, motion, and the quieter parts of the internet. I care about <span className="text-foreground">restraint, atmosphere, and the small details</span> that make an identity stay with you.</p>
+            <p>Available for freelance brand identity, logo design, and visual systems work. The goal is simple: build identities that feel intentional, calm, and human.</p>
             <div className="pt-4">
               <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-foreground/40 mb-3">currently working on</div>
               <ul className="space-y-1 text-foreground font-mono text-sm">
