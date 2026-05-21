@@ -470,59 +470,14 @@ function Disciplines() {
 }
 
 const SOCIALS = [
-  { label: "Email", value: "saarthakgaming390@gmail.com", href: "mailto:saarthakgaming390@gmail.com" },
+  { label: "Email", value: "saarthakhumbe@gmail.com", href: "mailto:saarthakhumbe@gmail.com" },
   { label: "Instagram", value: "@saarthak.design", href: "https://www.instagram.com/saarthak.design/" },
   { label: "Behance", value: "behance.net/saarthagaming", href: "https://www.behance.net/saarthagaming" },
   { label: "LinkedIn", value: "saarthak-humbe", href: "https://linkedin.com/in/saarthak-humbe-4662253a0" },
   { label: "YouTube", value: "youtube channel", href: "https://www.youtube.com/channel/UCP7JoU8EVxl6XAF-ILGunSA" },
 ];
 
-type FormState = "idle" | "loading" | "success" | "error";
-
 function Contact() {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
-  const [state, setState] = useState<FormState>("idle");
-  const [errorMsg, setErrorMsg] = useState<string | null>(null);
-
-  const onSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (state === "loading") return;
-    setErrorMsg(null);
-    const trimmedName = name.trim();
-    const trimmedEmail = email.trim();
-    const trimmedMessage = message.trim();
-    if (!trimmedName || !trimmedEmail || trimmedMessage.length < 5) {
-      setErrorMsg("Please fill in all fields with a real message.");
-      setState("error");
-      return;
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
-      setErrorMsg("Please enter a valid email address.");
-      setState("error");
-      return;
-    }
-    setState("loading");
-    // Open user's email client prefilled — delivers reliably to saarthakgaming390@gmail.com
-    const subject = encodeURIComponent(`New message from ${trimmedName} — 390 portfolio`);
-    const body = encodeURIComponent(
-      `Name: ${trimmedName}\nEmail: ${trimmedEmail}\n\n${trimmedMessage}\n\n— sent from 390 portfolio`,
-    );
-    const mailto = `mailto:saarthakgaming390@gmail.com?subject=${subject}&body=${body}`;
-    try {
-      window.location.href = mailto;
-      setTimeout(() => {
-        setState("success");
-        setName(""); setEmail(""); setMessage("");
-      }, 400);
-    } catch (err) {
-      console.error(err);
-      setErrorMsg("Could not open your email client. Please email saarthakgaming390@gmail.com directly.");
-      setState("error");
-    }
-  };
-
   return (
     <section id="contact" aria-labelledby="contact-heading" className="relative py-32 md:py-48 px-5 md:px-10 overflow-hidden">
       <div className="absolute inset-0 pointer-events-none">
@@ -537,76 +492,23 @@ function Contact() {
           SOMETHING <span className="text-signal">QUIET</span>.
         </h2>
         <p className="mt-10 max-w-xl text-base md:text-lg text-muted-foreground leading-relaxed">
-          Open to brand identity work, freelance design collaborations, and slow conversations about modern branding. Write below, or reach out through any channel.
+          Open to brand identity work, freelance design collaborations, and slow conversations about modern branding. Reach out directly — no forms, just conversation.
         </p>
 
         <div className="mt-16 grid grid-cols-1 md:grid-cols-12 gap-12">
-          {/* Form */}
-          <form onSubmit={onSubmit} className="md:col-span-7 space-y-7" noValidate>
-            <div className="border-t border-border pt-5">
-              <label htmlFor="contact-name" className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground block mb-3">your name</label>
-              <input
-                id="contact-name"
-                type="text"
-                required
-                maxLength={100}
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="Your name"
-                autoComplete="name"
-                disabled={state === "loading"}
-                className="w-full bg-transparent border-0 border-b border-border/60 focus:border-signal outline-none py-3 font-display text-xl md:text-2xl tracking-tight placeholder:text-muted-foreground/40 transition-colors"
-              />
-            </div>
-            <div className="border-t border-border pt-5">
-              <label htmlFor="contact-email" className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground block mb-3">your email</label>
-              <input
-                id="contact-email"
-                type="email"
-                required
-                maxLength={255}
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@somewhere.com"
-                autoComplete="email"
-                disabled={state === "loading"}
-                className="w-full bg-transparent border-0 border-b border-border/60 focus:border-signal outline-none py-3 font-display text-xl md:text-2xl tracking-tight placeholder:text-muted-foreground/40 transition-colors"
-              />
-            </div>
-            <div className="border-t border-border pt-5">
-              <label htmlFor="contact-message" className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground block mb-3">your message</label>
-              <textarea
-                id="contact-message"
-                required
-                maxLength={2000}
-                rows={4}
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-                placeholder="Tell me what you're working on…"
-                disabled={state === "loading"}
-                className="w-full bg-transparent border-0 border-b border-border/60 focus:border-signal outline-none py-3 font-display text-lg md:text-xl tracking-tight placeholder:text-muted-foreground/40 resize-none transition-colors"
-              />
-            </div>
-            <div className="flex flex-wrap items-center gap-4">
-              <button
-                type="submit"
-                disabled={state === "loading" || state === "success"}
-                className="group inline-flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.25em] bg-foreground text-background px-5 py-4 hover:bg-signal hover:shadow-[0_0_30px_-5px_var(--signal)] disabled:opacity-60 disabled:cursor-not-allowed transition-all"
-              >
-                {state === "loading" ? "Transmitting…" : state === "success" ? "Signal transmitted" : "Send message"}
-                <span className="group-hover:translate-x-1 transition-transform">→</span>
-              </button>
-              <span className="font-mono text-[10px] uppercase tracking-[0.3em]" aria-live="polite">
-                {state === "success" && <span className="text-signal">● Signal transmitted successfully.</span>}
-                {state === "error" && <span className="text-destructive">● {errorMsg ?? "Something went wrong."}</span>}
-                {(state === "idle" || state === "loading") && (
-                  <span className="text-muted-foreground">
-                    {state === "loading" ? "Sending transmission…" : "Usually replies within 48h"}
-                  </span>
-                )}
-              </span>
-            </div>
-          </form>
+          {/* Direct email */}
+          <div className="md:col-span-7">
+            <a
+              href="mailto:saarthakhumbe@gmail.com"
+              className="group inline-flex items-center gap-4 font-display text-2xl md:text-4xl lg:text-5xl tracking-tight text-foreground hover:text-signal transition-colors"
+            >
+              saarthakhumbe@gmail.com
+              <span className="text-muted-foreground group-hover:text-signal transition-colors">↗</span>
+            </a>
+            <p className="mt-6 font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
+              Usually replies within 48 hours.
+            </p>
+          </div>
 
           {/* Channels */}
           <nav aria-label="Social channels" className="md:col-span-5 space-y-2">
