@@ -480,7 +480,6 @@ const SOCIALS = [
 type FormState = "idle" | "loading" | "success" | "error";
 
 function Contact() {
-  const send = useServerFn(sendContact);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -491,24 +490,35 @@ function Contact() {
     e.preventDefault();
     if (state === "loading") return;
     setErrorMsg(null);
-    if (!name.trim() || !email.trim() || message.trim().length < 5) {
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+    const trimmedMessage = message.trim();
+    if (!trimmedName || !trimmedEmail || trimmedMessage.length < 5) {
       setErrorMsg("Please fill in all fields with a real message.");
       setState("error");
       return;
     }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      setErrorMsg("Please enter a valid email address.");
+      setState("error");
+      return;
+    }
     setState("loading");
+    // Open user's email client prefilled — delivers reliably to saarthakgaming390@gmail.com
+    const subject = encodeURIComponent(`New message from ${trimmedName} — 390 portfolio`);
+    const body = encodeURIComponent(
+      `Name: ${trimmedName}\nEmail: ${trimmedEmail}\n\n${trimmedMessage}\n\n— sent from 390 portfolio`,
+    );
+    const mailto = `mailto:saarthakgaming390@gmail.com?subject=${subject}&body=${body}`;
     try {
-      const res = await send({ data: { name: name.trim(), email: email.trim(), message: message.trim() } });
-      if (res.ok) {
+      window.location.href = mailto;
+      setTimeout(() => {
         setState("success");
         setName(""); setEmail(""); setMessage("");
-      } else {
-        setErrorMsg(res.error);
-        setState("error");
-      }
+      }, 400);
     } catch (err) {
       console.error(err);
-      setErrorMsg("Transmission failed. Please try again.");
+      setErrorMsg("Could not open your email client. Please email saarthakgaming390@gmail.com directly.");
       setState("error");
     }
   };
