@@ -498,7 +498,6 @@ function Disciplines() {
 }
 
 function Contact() {
-  const [sent, setSent] = useState(false);
   return (
     <section id="contact" className="relative py-32 md:py-48 px-5 md:px-10 overflow-hidden">
       <div className="absolute inset-0 pointer-events-none">
@@ -513,74 +512,38 @@ function Contact() {
           SOMETHING <span className="text-signal">QUIET</span>.
         </h2>
         <p className="mt-10 max-w-xl text-base md:text-lg text-muted-foreground leading-relaxed">
-          Open to collaborations, identity work, and slow conversations about design. Write below, or reach out through any channel.
+          Open to brand identity collaborations, freelance design work, and slow conversations about visual systems. Reach out through any channel below.
         </p>
 
-        <div className="mt-16 grid grid-cols-1 md:grid-cols-12 gap-12">
-          {/* Form */}
-          <form
-            onSubmit={(e) => { e.preventDefault(); setSent(true); }}
-            className="md:col-span-7 space-y-8"
-          >
-            <div className="border-t border-border pt-5">
-              <label className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground block mb-3">your email</label>
-              <input
-                type="email"
-                required
-                maxLength={200}
-                placeholder="you@somewhere.com"
-                className="w-full bg-transparent border-0 border-b border-border/60 focus:border-signal outline-none py-3 font-display text-2xl md:text-3xl tracking-tight placeholder:text-muted-foreground/40 transition-colors"
-              />
-            </div>
-            <div className="border-t border-border pt-5">
-              <label className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground block mb-3">your message</label>
-              <textarea
-                required
-                maxLength={2000}
-                rows={4}
-                placeholder="Tell me what you're working on…"
-                className="w-full bg-transparent border-0 border-b border-border/60 focus:border-signal outline-none py-3 font-display text-xl md:text-2xl tracking-tight placeholder:text-muted-foreground/40 resize-none transition-colors"
-              />
-            </div>
-            <div className="flex items-center gap-4">
-              <button
-                type="submit"
-                className="group inline-flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.25em] bg-foreground text-background px-5 py-4 hover:bg-signal transition-colors"
-              >
-                {sent ? "Message received" : "Send message"}
-                <span className="group-hover:translate-x-1 transition-transform">→</span>
-              </button>
-              <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
-                {sent ? "I'll be in touch soon." : "Usually replies within 48h"}
-              </span>
-            </div>
-          </form>
-
-          {/* Channels */}
-          <div className="md:col-span-5 space-y-2">
-            <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground mb-4 border-t border-border pt-5">
-              elsewhere
-            </div>
-            {[
-              { label: "Email", value: "hello@390.studio", href: "mailto:hello@390.studio" },
-              { label: "Instagram", value: "@saarthak.390", href: "https://instagram.com/" },
-              { label: "Behance", value: "behance.net/390", href: "https://behance.net/" },
-              { label: "YouTube", value: "youtube.com/@390", href: "https://youtube.com/" },
-            ].map((s) => (
-              <a
-                key={s.label}
-                href={s.href}
-                target="_blank"
-                rel="noreferrer"
-                className="group flex items-baseline justify-between border-b border-border/60 py-4 hover:border-signal transition-colors"
-              >
-                <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">{s.label}</span>
-                <span className="font-display text-lg md:text-xl tracking-tight text-foreground group-hover:text-signal transition-colors">
-                  {s.value} <span className="opacity-60">↗</span>
-                </span>
-              </a>
-            ))}
+        <div className="mt-16">
+          <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground mb-4 border-t border-border pt-5">
+            channels
           </div>
+          <ul className="grid grid-cols-1">
+            {[
+              { label: "Email", value: "sarthakkhumbe@gmail.com", href: "mailto:sarthakkhumbe@gmail.com", external: false },
+              { label: "Instagram", value: "@saarthak.design", href: "https://www.instagram.com/saarthak.design/", external: true },
+              { label: "Behance", value: "behance.net/saarthagaming", href: "https://www.behance.net/saarthagaming", external: true },
+              { label: "YouTube", value: "youtube.com/@390", href: "https://www.youtube.com/channel/UCP7JoU8EVxl6XAF-ILGunSA", external: true },
+              { label: "LinkedIn", value: "linkedin.com/in/saarthak-humbe", href: "https://linkedin.com/in/saarthak-humbe-4662253a0", external: true },
+            ].map((s) => (
+              <li key={s.label}>
+                <a
+                  href={s.href}
+                  {...(s.external ? { target: "_blank", rel: "noreferrer noopener" } : {})}
+                  aria-label={`${s.label}: ${s.value}`}
+                  className="group relative flex items-baseline justify-between border-b border-border/60 py-6 md:py-8 hover:border-signal transition-colors"
+                >
+                  <span className="font-mono text-[10px] md:text-[11px] uppercase tracking-[0.3em] text-muted-foreground group-hover:text-signal transition-colors">
+                    {s.label}
+                  </span>
+                  <span className="font-display text-xl md:text-3xl tracking-tight text-foreground group-hover:text-signal group-hover:translate-x-[-6px] transition-all duration-500">
+                    {s.value} <span className="opacity-50 ml-2">↗</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
