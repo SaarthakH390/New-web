@@ -255,26 +255,50 @@ function About() {
           transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
           className="font-display font-medium text-[8vw] md:text-[5.5vw] leading-[0.95] tracking-tight max-w-[18ch] mb-20"
         >
-          390 IS NOT A STUDIO. IT'S AN <span className="text-stroke">EVOLVING</span> CREATIVE SYSTEM.
+          A QUIET <span className="text-stroke">OBSESSION</span> WITH HOW THINGS FEEL.
         </motion.h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
-          <div className="md:col-span-5 md:col-start-2 space-y-6 text-base md:text-lg leading-relaxed text-muted-foreground">
-            <p>Saarthak Humbe is a multidisciplinary designer and creator from Mumbai focused on identity, atmosphere, internet culture, and emotionally memorable visual experiences.</p>
-            <p>His work exists between branding, storytelling, cinematic visuals, motion, internet aesthetics, and digital psychology.</p>
-            <p>Rather than creating generic visuals, he is interested in building <span className="text-foreground">worlds, moods, tension, and memory</span> through design.</p>
-          </div>
-          <div className="md:col-span-5 space-y-6 text-base md:text-lg leading-relaxed text-muted-foreground">
-            <p>Inspired by underground internet culture, editorial systems, cinema, philosophy, experimental branding, and modern digital movements — his work aims to feel emotionally immersive instead of commercially safe.</p>
-            <div>
-              <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-foreground/40 mb-3">currently exploring</div>
-              <ul className="space-y-1 text-foreground">
-                <li>— brand identity</li>
-                <li>— creative direction</li>
-                <li>— motion design</li>
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-14 items-start">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+            className="md:col-span-4 md:col-start-1 relative"
+          >
+            <div className="relative aspect-[4/5] overflow-hidden border border-border bg-card">
+              <img
+                src={portrait}
+                alt="Portrait of Saarthak Humbe — designer, 390"
+                width={1024}
+                height={1280}
+                loading="lazy"
+                className="absolute inset-0 w-full h-full object-cover grayscale-[40%] contrast-110"
+                style={{ filter: "grayscale(40%) contrast(1.08) saturate(0.9)" }}
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent" />
+              <div className="absolute inset-0 mix-blend-soft-light" style={{ background: "linear-gradient(135deg, var(--signal) 0%, transparent 60%)" }} />
+              <div className="absolute top-4 left-4 right-4 flex justify-between font-mono text-[10px] uppercase tracking-[0.3em] text-foreground/80">
+                <span>portrait / 01</span>
+                <span>mumbai · 2026</span>
+              </div>
+              <div className="absolute bottom-4 left-4 right-4 font-mono text-[10px] uppercase tracking-[0.3em] text-foreground/80">
+                Saarthak Humbe
+              </div>
+            </div>
+          </motion.div>
+
+          <div className="md:col-span-7 md:col-start-6 space-y-8 text-base md:text-lg leading-relaxed text-muted-foreground">
+            <p>I'm Saarthak — a 17-year-old designer from Mumbai. I work on brand identity, visual systems, and digital experiences that try to feel something instead of just look like something.</p>
+            <p>My work sits between branding, editorial, motion, and the quieter parts of the internet. I care about <span className="text-foreground">restraint, atmosphere, and the small details</span> that make an identity stay with you.</p>
+            <p>I'm drawn to cinema, typography, and the kind of design that doesn't shout. The goal is simple: build identities that feel intentional, calm, and human.</p>
+            <div className="pt-4">
+              <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-foreground/40 mb-3">currently working on</div>
+              <ul className="space-y-1 text-foreground font-mono text-sm">
+                <li>— brand identity systems</li>
                 <li>— experimental websites</li>
-                <li>— internet storytelling</li>
-                <li>— digital atmosphere design</li>
+                <li>— editorial &amp; visual direction</li>
+                <li>— personal type studies</li>
               </ul>
             </div>
           </div>
@@ -367,15 +391,20 @@ function ManifestoLine({ text, i }: { text: string; i: number }) {
   );
 }
 
-function Manifesto() {
+function Perspective() {
   return (
-    <section id="manifesto" className="relative py-32 md:py-48 px-5 md:px-10">
+    <section id="perspective" className="relative py-32 md:py-48 px-5 md:px-10">
       <div className="max-w-[1600px] mx-auto">
-        <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground mb-12">
-          / 004 — manifesto
+        <div className="flex items-end justify-between mb-12">
+          <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
+            / 004 — perspective
+          </div>
+          <div className="hidden md:block font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground/60">
+            notes on design
+          </div>
         </div>
         <div>
-          {MANIFESTO.map((m, i) => <ManifestoLine key={m} text={m} i={i} />)}
+          {PERSPECTIVE.map((m, i) => <ManifestoLine key={m} text={m} i={i} />)}
         </div>
       </div>
     </section>
@@ -395,8 +424,8 @@ function Disciplines() {
               FIELDS OF<br />OPERATION
             </h2>
             <div className="mt-6 font-mono text-[11px] text-muted-foreground">
-              <div>$ ls ./390/disciplines</div>
-              <div className="text-signal">→ {DISCIPLINES.length} active</div>
+              <div className="text-muted-foreground">A focused practice across</div>
+              <div className="text-signal">{DISCIPLINES.length} disciplines</div>
             </div>
           </div>
           <div className="md:col-span-8">
@@ -410,7 +439,7 @@ function Disciplines() {
                     </span>
                   </div>
                   <span className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground group-hover:text-signal transition-colors">
-                    active →
+                    available →
                   </span>
                 </li>
               ))}
@@ -423,41 +452,86 @@ function Disciplines() {
 }
 
 function Contact() {
+  const [sent, setSent] = useState(false);
   return (
     <section id="contact" className="relative py-32 md:py-48 px-5 md:px-10 overflow-hidden">
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[80vw] h-[80vw] rounded-full bg-signal/[0.06] blur-[180px]" />
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[80vw] h-[80vw] rounded-full bg-signal/[0.08] blur-[200px]" />
       </div>
       <div className="relative max-w-[1600px] mx-auto">
         <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground mb-8">
-          / 006 — signal
+          / 006 — contact
         </div>
         <h2 className="font-display font-medium text-[14vw] md:text-[10vw] leading-[0.9] tracking-tight">
-          TRANSMIT<br />
-          A <span className="text-signal">SIGNAL</span>.
+          LET'S MAKE<br />
+          SOMETHING <span className="text-signal">QUIET</span>.
         </h2>
         <p className="mt-10 max-w-xl text-base md:text-lg text-muted-foreground leading-relaxed">
-          For collaborations, creative experiments, identity systems, or conversations about the future of digital culture.
+          Open to collaborations, identity work, and slow conversations about design. Write below, or reach out through any channel.
         </p>
 
-        <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-8">
-          <a href="mailto:hello@390.studio" className="group block border-t border-border pt-6">
-            <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground mb-3">primary channel</div>
-            <div className="font-display text-3xl md:text-5xl font-medium tracking-tight group-hover:text-signal transition-colors">
-              hello@390.studio ↗
+        <div className="mt-16 grid grid-cols-1 md:grid-cols-12 gap-12">
+          {/* Form */}
+          <form
+            onSubmit={(e) => { e.preventDefault(); setSent(true); }}
+            className="md:col-span-7 space-y-8"
+          >
+            <div className="border-t border-border pt-5">
+              <label className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground block mb-3">your email</label>
+              <input
+                type="email"
+                required
+                maxLength={200}
+                placeholder="you@somewhere.com"
+                className="w-full bg-transparent border-0 border-b border-border/60 focus:border-signal outline-none py-3 font-display text-2xl md:text-3xl tracking-tight placeholder:text-muted-foreground/40 transition-colors"
+              />
             </div>
-          </a>
-          <div className="grid grid-cols-3 gap-4">
+            <div className="border-t border-border pt-5">
+              <label className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground block mb-3">your message</label>
+              <textarea
+                required
+                maxLength={2000}
+                rows={4}
+                placeholder="Tell me what you're working on…"
+                className="w-full bg-transparent border-0 border-b border-border/60 focus:border-signal outline-none py-3 font-display text-xl md:text-2xl tracking-tight placeholder:text-muted-foreground/40 resize-none transition-colors"
+              />
+            </div>
+            <div className="flex items-center gap-4">
+              <button
+                type="submit"
+                className="group inline-flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.25em] bg-foreground text-background px-5 py-4 hover:bg-signal transition-colors"
+              >
+                {sent ? "Message received" : "Send message"}
+                <span className="group-hover:translate-x-1 transition-transform">→</span>
+              </button>
+              <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
+                {sent ? "I'll be in touch soon." : "Usually replies within 48h"}
+              </span>
+            </div>
+          </form>
+
+          {/* Channels */}
+          <div className="md:col-span-5 space-y-2">
+            <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground mb-4 border-t border-border pt-5">
+              elsewhere
+            </div>
             {[
-              { label: "Instagram", href: "https://instagram.com/" },
-              { label: "Behance", href: "https://behance.net/" },
-              { label: "YouTube", href: "https://youtube.com/" },
+              { label: "Email", value: "hello@390.studio", href: "mailto:hello@390.studio" },
+              { label: "Instagram", value: "@saarthak.390", href: "https://instagram.com/" },
+              { label: "Behance", value: "behance.net/390", href: "https://behance.net/" },
+              { label: "YouTube", value: "youtube.com/@390", href: "https://youtube.com/" },
             ].map((s) => (
-              <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="group border-t border-border pt-6 hover:border-signal transition-colors">
-                <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground mb-3">channel</div>
-                <div className="font-display text-xl md:text-2xl font-medium tracking-tight group-hover:text-signal transition-colors">
-                  {s.label} →
-                </div>
+              <a
+                key={s.label}
+                href={s.href}
+                target="_blank"
+                rel="noreferrer"
+                className="group flex items-baseline justify-between border-b border-border/60 py-4 hover:border-signal transition-colors"
+              >
+                <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">{s.label}</span>
+                <span className="font-display text-lg md:text-xl tracking-tight text-foreground group-hover:text-signal transition-colors">
+                  {s.value} <span className="opacity-60">↗</span>
+                </span>
               </a>
             ))}
           </div>
@@ -481,11 +555,11 @@ function Footer() {
         </div>
         <div>
           <div className="text-foreground/40">Status</div>
-          <div className="text-signal mt-1 flicker">● Broadcasting</div>
+          <div className="text-signal mt-1">● Open to work</div>
         </div>
         <div className="text-right">
-          <div className="text-foreground/40">End of transmission</div>
-          <div className="text-foreground mt-1">[ EOF ]</div>
+          <div className="text-foreground/40">Designed by</div>
+          <div className="text-foreground mt-1">390 — with care</div>
         </div>
       </div>
     </footer>
@@ -513,7 +587,7 @@ function Index() {
         <Marquee />
         <About />
         <Work />
-        <Manifesto />
+        <Perspective />
         <Disciplines />
         <Contact />
         <Footer />
