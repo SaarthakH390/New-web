@@ -3,6 +3,16 @@ import { motion } from "motion/react";
 
 export const Route = createFileRoute("/archive")({
   component: Archive,
+  head: () => ({
+    meta: [
+      { title: "Archive — 390 / Saarthak Humbe / Selected Brand & Visual Identity Work" },
+      { name: "description", content: "Selected work archive of Saarthak Humbe (390) — brand identity, visual systems, experimental web design, and logo projects from Mumbai." },
+      { property: "og:title", content: "Archive — 390 / Saarthak Humbe" },
+      { property: "og:description", content: "Selected brand identity, visual systems, and experimental web design projects." },
+      { property: "og:url", content: "https://gpt-390.lovable.app/archive" },
+    ],
+    links: [{ rel: "canonical", href: "https://gpt-390.lovable.app/archive" }],
+  }),
 });
 
 const PROJECTS = [
