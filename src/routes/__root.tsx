@@ -75,11 +75,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "390 — Saarthak Humbe / Designing Digital Atmospheres" },
       { name: "description", content: "390 is the evolving creative system of Saarthak Humbe — 17, Mumbai. Cinematic brand identities, experimental web, and emotionally immersive digital worlds." },
       { name: "author", content: "Saarthak Humbe" },
-      { property: "og:title", content: "390 — Designing Digital Atmospheres" },
-      { property: "og:description", content: "Cinematic brand identities, experimental web, and emotionally immersive digital worlds by Saarthak Humbe." },
+      { property: "og:title", content: "390 — Saarthak Humbe / Designing Digital Atmospheres" },
+      { property: "og:description", content: "390 is the evolving creative system of Saarthak Humbe — 17, Mumbai. Cinematic brand identities, experimental web, and emotionally immersive digital worlds." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@390" },
+      { name: "twitter:title", content: "390 — Saarthak Humbe / Designing Digital Atmospheres" },
+      { name: "twitter:description", content: "390 is the evolving creative system of Saarthak Humbe — 17, Mumbai. Cinematic brand identities, experimental web, and emotionally immersive digital worlds." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/cdaa00fe-6ab7-4331-ae6d-0518ef6d92bc/id-preview-fd275bf9--783da31c-731f-4125-9212-154d0dacdb1e.lovable.app-1779376732342.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/cdaa00fe-6ab7-4331-ae6d-0518ef6d92bc/id-preview-fd275bf9--783da31c-731f-4125-9212-154d0dacdb1e.lovable.app-1779376732342.png" },
     ],
     links: [
       {
