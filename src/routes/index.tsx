@@ -327,7 +327,7 @@ function ProjectCard({ p, i }: { p: typeof FEATURED[number]; i: number }) {
       <div className="relative aspect-[4/5] overflow-hidden bg-background">
         {/* Poster visual */}
         <div className="absolute inset-0 flex items-center justify-center">
-          <div className="absolute inset-0 opacity-[0.6] [background:radial-gradient(circle_at_30%_30%,rgba(255,120,60,0.15),transparent_60%),radial-gradient(circle_at_70%_70%,rgba(255,255,255,0.06),transparent_60%)]" />
+          <div className="absolute inset-0 opacity-[0.7] [background:radial-gradient(circle_at_30%_30%,rgba(168,120,255,0.20),transparent_60%),radial-gradient(circle_at_70%_70%,rgba(120,90,200,0.12),transparent_60%)]" />
           <span className="font-display font-bold text-[28vw] md:text-[12vw] leading-none text-foreground/[0.08] group-hover:text-foreground/[0.18] group-hover:blur-[2px] transition-all duration-700">
             {p.title.slice(0, 2).toUpperCase()}
           </span>
@@ -360,7 +360,7 @@ function Work() {
             </div>
             <h2 className="font-display font-medium text-[10vw] md:text-[6vw] leading-[0.95] tracking-tight">
               SELECTED<br />
-              <span className="text-stroke">TRANSMISSIONS</span>
+              <span className="text-stroke">WORK</span>
             </h2>
           </div>
           <Link to="/archive" className="self-start md:self-end font-mono text-[11px] uppercase tracking-[0.25em] border border-foreground/30 px-4 py-3 hover:bg-foreground hover:text-background transition-colors">
