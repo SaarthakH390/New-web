@@ -359,7 +359,8 @@ function ProjectCard({ p, i }: { p: typeof FEATURED[number]; i: number }) {
     <motion.a
       href={p.href}
       target="_blank"
-      rel="noreferrer"
+      rel="noreferrer noopener"
+      aria-label={`${p.title} — ${p.category} (opens on Behance)`}
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-100px" }}
@@ -367,14 +368,17 @@ function ProjectCard({ p, i }: { p: typeof FEATURED[number]; i: number }) {
       className="group relative block border border-border bg-card overflow-hidden"
     >
       <div className="relative aspect-[4/5] overflow-hidden bg-background">
-        {/* Poster visual */}
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="absolute inset-0 opacity-[0.7] [background:radial-gradient(circle_at_30%_30%,rgba(168,120,255,0.20),transparent_60%),radial-gradient(circle_at_70%_70%,rgba(120,90,200,0.12),transparent_60%)]" />
-          <span className="font-display font-bold text-[28vw] md:text-[12vw] leading-none text-foreground/[0.08] group-hover:text-foreground/[0.18] group-hover:blur-[2px] transition-all duration-700">
-            {p.title.slice(0, 2).toUpperCase()}
-          </span>
-        </div>
-        <div className="absolute inset-0 scanlines" />
+        <img
+          src={p.image}
+          alt={`${p.title} — ${p.category} project thumbnail by Saarthak Humbe`}
+          width={1024}
+          height={1280}
+          loading="lazy"
+          className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent" />
+        <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 mix-blend-soft-light" style={{ background: "linear-gradient(135deg, var(--signal) 0%, transparent 60%)" }} />
+        <div className="absolute inset-0 scanlines opacity-40" />
         <div className="absolute top-4 left-4 right-4 flex justify-between font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
           <span>0{i + 1}</span>
           <span>{p.category}</span>
@@ -410,7 +414,7 @@ function Work() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
           {FEATURED.map((p, i) => <ProjectCard key={p.id} p={p} i={i} />)}
         </div>
       </div>
