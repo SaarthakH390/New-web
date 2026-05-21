@@ -2,9 +2,50 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform, AnimatePresence } from "motion/react";
 import portrait from "@/assets/portrait.png";
+import workIgnite from "@/assets/ignite.png";
+import workObsys from "@/assets/work-obsys.jpg";
+import workNull from "@/assets/work-null.jpg";
+import workEthos from "@/assets/work-ethos.jpg";
 
 export const Route = createFileRoute("/")({
   component: Index,
+  head: () => ({
+    meta: [
+      { title: "390 — Saarthak Humbe / Brand Identity Designer, Mumbai" },
+      { name: "description", content: "Saarthak Humbe (390) is a Mumbai-based brand identity and visual designer creating cinematic digital experiences, modern branding systems, and emotionally immersive visual identities." },
+      { name: "keywords", content: "Saarthak Humbe, 390, Brand Identity Designer, Graphic Designer Mumbai, Experimental Web Designer, Visual Identity Designer, Freelance Designer, Logo Designer, Visual Systems Designer, UI UX Designer, Cinematic Brand Design" },
+      { property: "og:title", content: "390 — Saarthak Humbe / Brand Identity Designer" },
+      { property: "og:description", content: "Mumbai-based brand identity and visual designer creating cinematic digital experiences and emotionally immersive visual identities." },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://gpt-390.lovable.app/" },
+    ],
+    links: [
+      { rel: "canonical", href: "https://gpt-390.lovable.app/" },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Person",
+          name: "Saarthak Humbe",
+          alternateName: "390",
+          url: "https://gpt-390.lovable.app/",
+          jobTitle: "Brand Identity Designer",
+          description: "Mumbai-based brand identity and visual designer creating cinematic digital experiences, modern branding systems, and emotionally immersive visual identities.",
+          address: { "@type": "PostalAddress", addressLocality: "Mumbai", addressCountry: "IN" },
+          email: "sarthakkhumbe@gmail.com",
+          sameAs: [
+            "https://www.instagram.com/saarthak.design/",
+            "https://www.youtube.com/channel/UCP7JoU8EVxl6XAF-ILGunSA",
+            "https://www.behance.net/saarthagaming",
+            "https://linkedin.com/in/saarthak-humbe-4662253a0",
+          ],
+          knowsAbout: ["Brand Identity", "Visual Systems", "Experimental Web Design", "UI/UX Design", "Logo Design", "Cinematic Brand Design"],
+        }),
+      },
+    ],
+  }),
 });
 
 const INTRO_LINE = "Designing identities people remember.";
@@ -39,9 +80,10 @@ const DISCIPLINES = [
 ];
 
 const FEATURED = [
-  { id: "obsys", title: "Obsys", category: "Identity System", blurb: "An identity system exploring controlled chaos and digital mythology.", href: "https://behance.net/" },
-  { id: "null-theory", title: "Null Theory", category: "Creative Direction", blurb: "A visual essay on absence, signal loss, and the architecture of silence.", href: "https://behance.net/" },
-  { id: "ethos", title: "Ethos", category: "Brand World", blurb: "A philosophical brand world built on restraint, repetition, and ritual.", href: "https://behance.net/" },
+  { id: "ignite", title: "IGNITE", category: "Brand Identity", blurb: "A bold brand identity inspired by heat, energy, movement, and modern desert aesthetics — sharp typography, powerful contrast, and a premium contemporary identity language.", href: "https://www.behance.net/gallery/211579151/IGNITE-LOGO-DESIGN-German-Desert-Brand", image: workIgnite },
+  { id: "obsys", title: "Obsys", category: "Identity System", blurb: "An identity system exploring controlled chaos and digital mythology.", href: "https://www.behance.net/saarthagaming", image: workObsys },
+  { id: "null-theory", title: "Null Theory", category: "Creative Direction", blurb: "A visual essay on absence, signal loss, and the architecture of silence.", href: "https://www.behance.net/saarthagaming", image: workNull },
+  { id: "ethos", title: "Ethos", category: "Brand World", blurb: "A philosophical brand world built on restraint, repetition, and ritual.", href: "https://www.behance.net/saarthagaming", image: workEthos },
 ];
 
 function Intro({ onDone }: { onDone: () => void }) {
@@ -289,9 +331,9 @@ function About() {
           </motion.div>
 
           <div className="md:col-span-7 md:col-start-6 space-y-8 text-base md:text-lg leading-relaxed text-muted-foreground">
-            <p>I'm Saarthak — a 17-year-old designer from Mumbai. I work on brand identity, visual systems, and digital experiences that try to feel something instead of just look like something.</p>
-            <p>My work sits between branding, editorial, motion, and the quieter parts of the internet. I care about <span className="text-foreground">restraint, atmosphere, and the small details</span> that make an identity stay with you.</p>
-            <p>I'm drawn to cinema, typography, and the kind of design that doesn't shout. The goal is simple: build identities that feel intentional, calm, and human.</p>
+            <p>I'm Saarthak — a 17-year-old <span className="text-foreground">brand identity designer and graphic designer</span> based in Mumbai. I work on visual identities, logo systems, and experimental web experiences that try to feel something instead of just look like something.</p>
+            <p>My practice sits between branding, editorial, motion, and the quieter parts of the internet. I care about <span className="text-foreground">restraint, atmosphere, and the small details</span> that make an identity stay with you — cinematic brand design, modern branding, and visual systems built with intention.</p>
+            <p>I work with founders, studios, and personal brands as a freelance designer — building identities that feel intentional, calm, and human.</p>
             <div className="pt-4">
               <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-foreground/40 mb-3">currently working on</div>
               <ul className="space-y-1 text-foreground font-mono text-sm">
@@ -317,7 +359,8 @@ function ProjectCard({ p, i }: { p: typeof FEATURED[number]; i: number }) {
     <motion.a
       href={p.href}
       target="_blank"
-      rel="noreferrer"
+      rel="noreferrer noopener"
+      aria-label={`${p.title} — ${p.category} (opens on Behance)`}
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-100px" }}
@@ -325,14 +368,17 @@ function ProjectCard({ p, i }: { p: typeof FEATURED[number]; i: number }) {
       className="group relative block border border-border bg-card overflow-hidden"
     >
       <div className="relative aspect-[4/5] overflow-hidden bg-background">
-        {/* Poster visual */}
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="absolute inset-0 opacity-[0.7] [background:radial-gradient(circle_at_30%_30%,rgba(168,120,255,0.20),transparent_60%),radial-gradient(circle_at_70%_70%,rgba(120,90,200,0.12),transparent_60%)]" />
-          <span className="font-display font-bold text-[28vw] md:text-[12vw] leading-none text-foreground/[0.08] group-hover:text-foreground/[0.18] group-hover:blur-[2px] transition-all duration-700">
-            {p.title.slice(0, 2).toUpperCase()}
-          </span>
-        </div>
-        <div className="absolute inset-0 scanlines" />
+        <img
+          src={p.image}
+          alt={`${p.title} — ${p.category} project thumbnail by Saarthak Humbe`}
+          width={1024}
+          height={1280}
+          loading="lazy"
+          className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent" />
+        <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 mix-blend-soft-light" style={{ background: "linear-gradient(135deg, var(--signal) 0%, transparent 60%)" }} />
+        <div className="absolute inset-0 scanlines opacity-40" />
         <div className="absolute top-4 left-4 right-4 flex justify-between font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
           <span>0{i + 1}</span>
           <span>{p.category}</span>
@@ -368,7 +414,7 @@ function Work() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
           {FEATURED.map((p, i) => <ProjectCard key={p.id} p={p} i={i} />)}
         </div>
       </div>
@@ -452,7 +498,6 @@ function Disciplines() {
 }
 
 function Contact() {
-  const [sent, setSent] = useState(false);
   return (
     <section id="contact" className="relative py-32 md:py-48 px-5 md:px-10 overflow-hidden">
       <div className="absolute inset-0 pointer-events-none">
@@ -467,74 +512,38 @@ function Contact() {
           SOMETHING <span className="text-signal">QUIET</span>.
         </h2>
         <p className="mt-10 max-w-xl text-base md:text-lg text-muted-foreground leading-relaxed">
-          Open to collaborations, identity work, and slow conversations about design. Write below, or reach out through any channel.
+          Open to brand identity collaborations, freelance design work, and slow conversations about visual systems. Reach out through any channel below.
         </p>
 
-        <div className="mt-16 grid grid-cols-1 md:grid-cols-12 gap-12">
-          {/* Form */}
-          <form
-            onSubmit={(e) => { e.preventDefault(); setSent(true); }}
-            className="md:col-span-7 space-y-8"
-          >
-            <div className="border-t border-border pt-5">
-              <label className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground block mb-3">your email</label>
-              <input
-                type="email"
-                required
-                maxLength={200}
-                placeholder="you@somewhere.com"
-                className="w-full bg-transparent border-0 border-b border-border/60 focus:border-signal outline-none py-3 font-display text-2xl md:text-3xl tracking-tight placeholder:text-muted-foreground/40 transition-colors"
-              />
-            </div>
-            <div className="border-t border-border pt-5">
-              <label className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground block mb-3">your message</label>
-              <textarea
-                required
-                maxLength={2000}
-                rows={4}
-                placeholder="Tell me what you're working on…"
-                className="w-full bg-transparent border-0 border-b border-border/60 focus:border-signal outline-none py-3 font-display text-xl md:text-2xl tracking-tight placeholder:text-muted-foreground/40 resize-none transition-colors"
-              />
-            </div>
-            <div className="flex items-center gap-4">
-              <button
-                type="submit"
-                className="group inline-flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.25em] bg-foreground text-background px-5 py-4 hover:bg-signal transition-colors"
-              >
-                {sent ? "Message received" : "Send message"}
-                <span className="group-hover:translate-x-1 transition-transform">→</span>
-              </button>
-              <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
-                {sent ? "I'll be in touch soon." : "Usually replies within 48h"}
-              </span>
-            </div>
-          </form>
-
-          {/* Channels */}
-          <div className="md:col-span-5 space-y-2">
-            <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground mb-4 border-t border-border pt-5">
-              elsewhere
-            </div>
-            {[
-              { label: "Email", value: "hello@390.studio", href: "mailto:hello@390.studio" },
-              { label: "Instagram", value: "@saarthak.390", href: "https://instagram.com/" },
-              { label: "Behance", value: "behance.net/390", href: "https://behance.net/" },
-              { label: "YouTube", value: "youtube.com/@390", href: "https://youtube.com/" },
-            ].map((s) => (
-              <a
-                key={s.label}
-                href={s.href}
-                target="_blank"
-                rel="noreferrer"
-                className="group flex items-baseline justify-between border-b border-border/60 py-4 hover:border-signal transition-colors"
-              >
-                <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">{s.label}</span>
-                <span className="font-display text-lg md:text-xl tracking-tight text-foreground group-hover:text-signal transition-colors">
-                  {s.value} <span className="opacity-60">↗</span>
-                </span>
-              </a>
-            ))}
+        <div className="mt-16">
+          <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground mb-4 border-t border-border pt-5">
+            channels
           </div>
+          <ul className="grid grid-cols-1">
+            {[
+              { label: "Email", value: "sarthakkhumbe@gmail.com", href: "mailto:sarthakkhumbe@gmail.com", external: false },
+              { label: "Instagram", value: "@saarthak.design", href: "https://www.instagram.com/saarthak.design/", external: true },
+              { label: "Behance", value: "behance.net/saarthagaming", href: "https://www.behance.net/saarthagaming", external: true },
+              { label: "YouTube", value: "youtube.com/@390", href: "https://www.youtube.com/channel/UCP7JoU8EVxl6XAF-ILGunSA", external: true },
+              { label: "LinkedIn", value: "linkedin.com/in/saarthak-humbe", href: "https://linkedin.com/in/saarthak-humbe-4662253a0", external: true },
+            ].map((s) => (
+              <li key={s.label}>
+                <a
+                  href={s.href}
+                  {...(s.external ? { target: "_blank", rel: "noreferrer noopener" } : {})}
+                  aria-label={`${s.label}: ${s.value}`}
+                  className="group relative flex items-baseline justify-between border-b border-border/60 py-6 md:py-8 hover:border-signal transition-colors"
+                >
+                  <span className="font-mono text-[10px] md:text-[11px] uppercase tracking-[0.3em] text-muted-foreground group-hover:text-signal transition-colors">
+                    {s.label}
+                  </span>
+                  <span className="font-display text-xl md:text-3xl tracking-tight text-foreground group-hover:text-signal group-hover:translate-x-[-6px] transition-all duration-500">
+                    {s.value} <span className="opacity-50 ml-2">↗</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

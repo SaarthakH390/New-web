@@ -72,23 +72,23 @@
   --destructive-foreground: oklch(0.97 0 0);
   --border: oklch(1 0 0 / 8%);
   --input: oklch(1 0 0 / 12%);
-  --ring: oklch(0.68 0.18 295);
-  --signal: oklch(0.72 0.17 295); /* luxurious violet accent */
-  --signal-soft: oklch(0.55 0.14 285);
-  --signal-deep: oklch(0.38 0.16 275);
-  --chart-1: oklch(0.72 0.17 295);
+  --ring: #7C3BFF;
+  --signal: #7C3BFF; /* luxurious violet accent */
+  --signal-soft: #5A28C7;
+  --signal-deep: #3A1A8C;
+  --chart-1: #7C3BFF;
   --chart-2: oklch(0.6 0 0);
   --chart-3: oklch(0.4 0 0);
   --chart-4: oklch(0.8 0 0);
   --chart-5: oklch(0.5 0 0);
   --sidebar: oklch(0.10 0 0);
   --sidebar-foreground: oklch(0.97 0 0);
-  --sidebar-primary: oklch(0.72 0.17 295);
+  --sidebar-primary: #7C3BFF;
   --sidebar-primary-foreground: oklch(0.07 0 0);
   --sidebar-accent: oklch(0.18 0 0);
   --sidebar-accent-foreground: oklch(0.97 0 0);
   --sidebar-border: oklch(1 0 0 / 8%);
-  --sidebar-ring: oklch(0.72 0.17 295);
+  --sidebar-ring: #7C3BFF;
 }
 
 @layer base {
