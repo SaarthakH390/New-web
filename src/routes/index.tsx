@@ -2,9 +2,50 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform, AnimatePresence } from "motion/react";
 import portrait from "@/assets/portrait.png";
+import workIgnite from "@/assets/ignite.png";
+import workObsys from "@/assets/work-obsys.jpg";
+import workNull from "@/assets/work-null.jpg";
+import workEthos from "@/assets/work-ethos.jpg";
 
 export const Route = createFileRoute("/")({
   component: Index,
+  head: () => ({
+    meta: [
+      { title: "390 — Saarthak Humbe / Brand Identity Designer, Mumbai" },
+      { name: "description", content: "Saarthak Humbe (390) is a Mumbai-based brand identity and visual designer creating cinematic digital experiences, modern branding systems, and emotionally immersive visual identities." },
+      { name: "keywords", content: "Saarthak Humbe, 390, Brand Identity Designer, Graphic Designer Mumbai, Experimental Web Designer, Visual Identity Designer, Freelance Designer, Logo Designer, Visual Systems Designer, UI UX Designer, Cinematic Brand Design" },
+      { property: "og:title", content: "390 — Saarthak Humbe / Brand Identity Designer" },
+      { property: "og:description", content: "Mumbai-based brand identity and visual designer creating cinematic digital experiences and emotionally immersive visual identities." },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://gpt-390.lovable.app/" },
+    ],
+    links: [
+      { rel: "canonical", href: "https://gpt-390.lovable.app/" },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Person",
+          name: "Saarthak Humbe",
+          alternateName: "390",
+          url: "https://gpt-390.lovable.app/",
+          jobTitle: "Brand Identity Designer",
+          description: "Mumbai-based brand identity and visual designer creating cinematic digital experiences, modern branding systems, and emotionally immersive visual identities.",
+          address: { "@type": "PostalAddress", addressLocality: "Mumbai", addressCountry: "IN" },
+          email: "sarthakkhumbe@gmail.com",
+          sameAs: [
+            "https://www.instagram.com/saarthak.design/",
+            "https://www.youtube.com/channel/UCP7JoU8EVxl6XAF-ILGunSA",
+            "https://www.behance.net/saarthagaming",
+            "https://linkedin.com/in/saarthak-humbe-4662253a0",
+          ],
+          knowsAbout: ["Brand Identity", "Visual Systems", "Experimental Web Design", "UI/UX Design", "Logo Design", "Cinematic Brand Design"],
+        }),
+      },
+    ],
+  }),
 });
 
 const INTRO_LINE = "Designing identities people remember.";
@@ -39,9 +80,10 @@ const DISCIPLINES = [
 ];
 
 const FEATURED = [
-  { id: "obsys", title: "Obsys", category: "Identity System", blurb: "An identity system exploring controlled chaos and digital mythology.", href: "https://behance.net/" },
-  { id: "null-theory", title: "Null Theory", category: "Creative Direction", blurb: "A visual essay on absence, signal loss, and the architecture of silence.", href: "https://behance.net/" },
-  { id: "ethos", title: "Ethos", category: "Brand World", blurb: "A philosophical brand world built on restraint, repetition, and ritual.", href: "https://behance.net/" },
+  { id: "ignite", title: "IGNITE", category: "Brand Identity", blurb: "A bold brand identity inspired by heat, energy, movement, and modern desert aesthetics — sharp typography, powerful contrast, and a premium contemporary identity language.", href: "https://www.behance.net/gallery/211579151/IGNITE-LOGO-DESIGN-German-Desert-Brand", image: workIgnite },
+  { id: "obsys", title: "Obsys", category: "Identity System", blurb: "An identity system exploring controlled chaos and digital mythology.", href: "https://www.behance.net/saarthagaming", image: workObsys },
+  { id: "null-theory", title: "Null Theory", category: "Creative Direction", blurb: "A visual essay on absence, signal loss, and the architecture of silence.", href: "https://www.behance.net/saarthagaming", image: workNull },
+  { id: "ethos", title: "Ethos", category: "Brand World", blurb: "A philosophical brand world built on restraint, repetition, and ritual.", href: "https://www.behance.net/saarthagaming", image: workEthos },
 ];
 
 function Intro({ onDone }: { onDone: () => void }) {
