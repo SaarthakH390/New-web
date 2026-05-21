@@ -2,19 +2,9 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform, AnimatePresence } from "motion/react";
 import portrait from "@/assets/portrait.png";
-import workObsys from "@/assets/work-obsys.jpg";
-import workNull from "@/assets/work-null.jpg";
-import workEthos from "@/assets/work-ethos.jpg";
-import workIgnite from "@/assets/work-ignite.jpg";
 
 export const Route = createFileRoute("/")({
   component: Index,
-  head: () => ({
-    meta: [
-      { property: "og:url", content: "https://gpt-390.lovable.app/" },
-    ],
-    links: [{ rel: "canonical", href: "https://gpt-390.lovable.app/" }],
-  }),
 });
 
 const INTRO_LINE = "Designing identities people remember.";
@@ -49,10 +39,9 @@ const DISCIPLINES = [
 ];
 
 const FEATURED = [
-  { id: "ignite", title: "IGNITE", category: "Brand Identity", blurb: "A bold identity inspired by heat, energy, and modern desert aesthetics — sharp typography and powerful contrast.", href: "https://www.behance.net/gallery/211579151/IGNITE-LOGO-DESIGN-German-Desert-Brand", image: workIgnite },
-  { id: "obsys", title: "Obsys", category: "Identity System", blurb: "An identity system exploring controlled chaos and digital mythology.", href: "https://www.behance.net/saarthagaming", image: workObsys },
-  { id: "null-theory", title: "Null Theory", category: "Creative Direction", blurb: "A visual essay on absence, signal loss, and the architecture of silence.", href: "https://www.behance.net/saarthagaming", image: workNull },
-  { id: "ethos", title: "Ethos", category: "Brand World", blurb: "A philosophical brand world built on restraint, repetition, and ritual.", href: "https://www.behance.net/saarthagaming", image: workEthos },
+  { id: "obsys", title: "Obsys", category: "Identity System", blurb: "An identity system exploring controlled chaos and digital mythology.", href: "https://behance.net/" },
+  { id: "null-theory", title: "Null Theory", category: "Creative Direction", blurb: "A visual essay on absence, signal loss, and the architecture of silence.", href: "https://behance.net/" },
+  { id: "ethos", title: "Ethos", category: "Brand World", blurb: "A philosophical brand world built on restraint, repetition, and ritual.", href: "https://behance.net/" },
 ];
 
 function Intro({ onDone }: { onDone: () => void }) {
@@ -254,13 +243,12 @@ function FloatingKeyword({ word, i }: { word: string; i: number }) {
 
 function About() {
   return (
-    <section id="about" aria-labelledby="about-heading" className="relative py-32 md:py-48 px-5 md:px-10">
+    <section id="about" className="relative py-32 md:py-48 px-5 md:px-10">
       <div className="max-w-[1600px] mx-auto">
         <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground mb-8">
           / 002 — identity
         </div>
         <motion.h2
-          id="about-heading"
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -301,9 +289,9 @@ function About() {
           </motion.div>
 
           <div className="md:col-span-7 md:col-start-6 space-y-8 text-base md:text-lg leading-relaxed text-muted-foreground">
-            <p>I'm Saarthak — a 17-year-old <span className="text-foreground">brand identity designer and graphic designer from Mumbai</span>. I work on visual identity systems, experimental web design, and cinematic digital experiences that try to feel something instead of just look like something.</p>
-            <p>My practice sits between modern branding, editorial, motion, and the quieter parts of the internet. I care about <span className="text-foreground">restraint, atmosphere, and the small details</span> that make an identity stay with you.</p>
-            <p>Available for freelance brand identity, logo design, and visual systems work. The goal is simple: build identities that feel intentional, calm, and human.</p>
+            <p>I'm Saarthak — a 17-year-old designer from Mumbai. I work on brand identity, visual systems, and digital experiences that try to feel something instead of just look like something.</p>
+            <p>My work sits between branding, editorial, motion, and the quieter parts of the internet. I care about <span className="text-foreground">restraint, atmosphere, and the small details</span> that make an identity stay with you.</p>
+            <p>I'm drawn to cinema, typography, and the kind of design that doesn't shout. The goal is simple: build identities that feel intentional, calm, and human.</p>
             <div className="pt-4">
               <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-foreground/40 mb-3">currently working on</div>
               <ul className="space-y-1 text-foreground font-mono text-sm">
@@ -330,7 +318,6 @@ function ProjectCard({ p, i }: { p: typeof FEATURED[number]; i: number }) {
       href={p.href}
       target="_blank"
       rel="noreferrer"
-      aria-label={`${p.title} — ${p.category} project on Behance`}
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-100px" }}
@@ -338,26 +325,23 @@ function ProjectCard({ p, i }: { p: typeof FEATURED[number]; i: number }) {
       className="group relative block border border-border bg-card overflow-hidden"
     >
       <div className="relative aspect-[4/5] overflow-hidden bg-background">
-        <img
-          src={p.image}
-          alt={`${p.title} — ${p.category} by Saarthak Humbe (390)`}
-          width={1024}
-          height={1280}
-          loading="lazy"
-          className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
-        <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 mix-blend-overlay" style={{ background: "radial-gradient(circle at 50% 60%, color-mix(in oklch, var(--signal) 35%, transparent), transparent 70%)" }} />
-        <div className="absolute inset-0 scanlines opacity-60" />
+        {/* Poster visual */}
+        <div className="absolute inset-0 flex items-center justify-center">
+          <div className="absolute inset-0 opacity-[0.7] [background:radial-gradient(circle_at_30%_30%,rgba(168,120,255,0.20),transparent_60%),radial-gradient(circle_at_70%_70%,rgba(120,90,200,0.12),transparent_60%)]" />
+          <span className="font-display font-bold text-[28vw] md:text-[12vw] leading-none text-foreground/[0.08] group-hover:text-foreground/[0.18] group-hover:blur-[2px] transition-all duration-700">
+            {p.title.slice(0, 2).toUpperCase()}
+          </span>
+        </div>
+        <div className="absolute inset-0 scanlines" />
         <div className="absolute top-4 left-4 right-4 flex justify-between font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
           <span>0{i + 1}</span>
           <span>{p.category}</span>
         </div>
         <div className="absolute bottom-0 left-0 right-0 p-5">
-          <h3 className="font-display font-medium text-3xl md:text-4xl tracking-tight">{p.title}</h3>
+          <div className="font-display font-medium text-3xl md:text-4xl tracking-tight">{p.title}</div>
           <div className="mt-2 text-sm text-muted-foreground max-w-md">{p.blurb}</div>
         </div>
-        <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+        <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
           <span className="font-mono text-[10px] uppercase tracking-[0.25em] bg-signal text-background px-2 py-1">↗ Behance</span>
         </div>
       </div>
@@ -367,14 +351,14 @@ function ProjectCard({ p, i }: { p: typeof FEATURED[number]; i: number }) {
 
 function Work() {
   return (
-    <section id="work" aria-labelledby="work-heading" className="relative py-32 md:py-48 px-5 md:px-10">
+    <section id="work" className="relative py-32 md:py-48 px-5 md:px-10">
       <div className="max-w-[1600px] mx-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
           <div>
             <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground mb-4">
               / 003 — archive
             </div>
-            <h2 id="work-heading" className="font-display font-medium text-[10vw] md:text-[6vw] leading-[0.95] tracking-tight">
+            <h2 className="font-display font-medium text-[10vw] md:text-[6vw] leading-[0.95] tracking-tight">
               SELECTED<br />
               <span className="text-stroke">WORK</span>
             </h2>
@@ -384,7 +368,7 @@ function Work() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {FEATURED.map((p, i) => <ProjectCard key={p.id} p={p} i={i} />)}
         </div>
       </div>
@@ -395,15 +379,13 @@ function Work() {
 function ManifestoLine({ text, i }: { text: string; i: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const x = useTransform(scrollYProgress, [0, 1], i % 2 ? [20, -20] : [-20, 20]);
-  const opacity = useTransform(scrollYProgress, [0, 0.3, 0.7, 1], [0.35, 1, 1, 0.35]);
+  const x = useTransform(scrollYProgress, [0, 1], i % 2 ? [60, -60] : [-60, 60]);
+  const opacity = useTransform(scrollYProgress, [0, 0.3, 0.7, 1], [0.2, 1, 1, 0.2]);
   return (
-    <motion.div ref={ref} style={{ x, opacity }} className="border-b border-border py-6 md:py-10">
-      <div className="flex items-baseline gap-4 md:gap-6">
-        <span className="text-muted-foreground font-mono text-[10px] md:text-xs flex-shrink-0">0{i + 1}</span>
-        <p className="font-display font-medium text-[7vw] md:text-[4.5vw] leading-[1.02] tracking-tight break-words">
-          {text}
-        </p>
+    <motion.div ref={ref} style={{ x, opacity }} className="border-b border-border py-6 md:py-8 overflow-hidden">
+      <div className="font-display font-medium text-[9vw] md:text-[7vw] leading-[0.95] tracking-tight whitespace-nowrap">
+        <span className="text-muted-foreground font-mono text-sm mr-6 align-middle">0{i + 1}</span>
+        {text}
       </div>
     </motion.div>
   );
@@ -469,17 +451,10 @@ function Disciplines() {
   );
 }
 
-const SOCIALS = [
-  { label: "Email", value: "saarthakhumbe@gmail.com", href: "mailto:saarthakhumbe@gmail.com" },
-  { label: "Instagram", value: "@saarthak.design", href: "https://www.instagram.com/saarthak.design/" },
-  { label: "Behance", value: "behance.net/saarthagaming", href: "https://www.behance.net/saarthagaming" },
-  { label: "LinkedIn", value: "saarthak-humbe", href: "https://linkedin.com/in/saarthak-humbe-4662253a0" },
-  { label: "YouTube", value: "youtube channel", href: "https://www.youtube.com/channel/UCP7JoU8EVxl6XAF-ILGunSA" },
-];
-
 function Contact() {
+  const [sent, setSent] = useState(false);
   return (
-    <section id="contact" aria-labelledby="contact-heading" className="relative py-32 md:py-48 px-5 md:px-10 overflow-hidden">
+    <section id="contact" className="relative py-32 md:py-48 px-5 md:px-10 overflow-hidden">
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[80vw] h-[80vw] rounded-full bg-signal/[0.08] blur-[200px]" />
       </div>
@@ -487,50 +462,79 @@ function Contact() {
         <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground mb-8">
           / 006 — contact
         </div>
-        <h2 id="contact-heading" className="font-display font-medium text-[12vw] md:text-[9vw] leading-[0.95] tracking-tight">
+        <h2 className="font-display font-medium text-[14vw] md:text-[10vw] leading-[0.9] tracking-tight">
           LET'S MAKE<br />
           SOMETHING <span className="text-signal">QUIET</span>.
         </h2>
         <p className="mt-10 max-w-xl text-base md:text-lg text-muted-foreground leading-relaxed">
-          Open to brand identity work, freelance design collaborations, and slow conversations about modern branding. Reach out directly — no forms, just conversation.
+          Open to collaborations, identity work, and slow conversations about design. Write below, or reach out through any channel.
         </p>
 
         <div className="mt-16 grid grid-cols-1 md:grid-cols-12 gap-12">
-          {/* Direct email */}
-          <div className="md:col-span-7">
-            <a
-              href="mailto:saarthakhumbe@gmail.com"
-              className="group inline-flex items-center gap-4 font-display text-2xl md:text-4xl lg:text-5xl tracking-tight text-foreground hover:text-signal transition-colors"
-            >
-              saarthakhumbe@gmail.com
-              <span className="text-muted-foreground group-hover:text-signal transition-colors">↗</span>
-            </a>
-            <p className="mt-6 font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
-              Usually replies within 48 hours.
-            </p>
-          </div>
+          {/* Form */}
+          <form
+            onSubmit={(e) => { e.preventDefault(); setSent(true); }}
+            className="md:col-span-7 space-y-8"
+          >
+            <div className="border-t border-border pt-5">
+              <label className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground block mb-3">your email</label>
+              <input
+                type="email"
+                required
+                maxLength={200}
+                placeholder="you@somewhere.com"
+                className="w-full bg-transparent border-0 border-b border-border/60 focus:border-signal outline-none py-3 font-display text-2xl md:text-3xl tracking-tight placeholder:text-muted-foreground/40 transition-colors"
+              />
+            </div>
+            <div className="border-t border-border pt-5">
+              <label className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground block mb-3">your message</label>
+              <textarea
+                required
+                maxLength={2000}
+                rows={4}
+                placeholder="Tell me what you're working on…"
+                className="w-full bg-transparent border-0 border-b border-border/60 focus:border-signal outline-none py-3 font-display text-xl md:text-2xl tracking-tight placeholder:text-muted-foreground/40 resize-none transition-colors"
+              />
+            </div>
+            <div className="flex items-center gap-4">
+              <button
+                type="submit"
+                className="group inline-flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.25em] bg-foreground text-background px-5 py-4 hover:bg-signal transition-colors"
+              >
+                {sent ? "Message received" : "Send message"}
+                <span className="group-hover:translate-x-1 transition-transform">→</span>
+              </button>
+              <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
+                {sent ? "I'll be in touch soon." : "Usually replies within 48h"}
+              </span>
+            </div>
+          </form>
 
           {/* Channels */}
-          <nav aria-label="Social channels" className="md:col-span-5 space-y-2">
+          <div className="md:col-span-5 space-y-2">
             <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground mb-4 border-t border-border pt-5">
               elsewhere
             </div>
-            {SOCIALS.map((s) => (
+            {[
+              { label: "Email", value: "hello@390.studio", href: "mailto:hello@390.studio" },
+              { label: "Instagram", value: "@saarthak.390", href: "https://instagram.com/" },
+              { label: "Behance", value: "behance.net/390", href: "https://behance.net/" },
+              { label: "YouTube", value: "youtube.com/@390", href: "https://youtube.com/" },
+            ].map((s) => (
               <a
                 key={s.label}
                 href={s.href}
-                target={s.href.startsWith("mailto:") ? undefined : "_blank"}
+                target="_blank"
                 rel="noreferrer"
-                aria-label={`${s.label}: ${s.value}`}
-                className="group flex items-baseline justify-between gap-4 border-b border-border/60 py-4 hover:border-signal transition-colors"
+                className="group flex items-baseline justify-between border-b border-border/60 py-4 hover:border-signal transition-colors"
               >
-                <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground group-hover:text-signal transition-colors">{s.label}</span>
-                <span className="font-display text-base md:text-lg tracking-tight text-foreground group-hover:text-signal transition-colors text-right truncate">
+                <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">{s.label}</span>
+                <span className="font-display text-lg md:text-xl tracking-tight text-foreground group-hover:text-signal transition-colors">
                   {s.value} <span className="opacity-60">↗</span>
                 </span>
               </a>
             ))}
-          </nav>
+          </div>
         </div>
       </div>
     </section>
