@@ -11,6 +11,12 @@ import { sendContact } from "@/lib/contact.functions";
 
 export const Route = createFileRoute("/")({
   component: Index,
+  head: () => ({
+    meta: [
+      { property: "og:url", content: "https://gpt-390.lovable.app/" },
+    ],
+    links: [{ rel: "canonical", href: "https://gpt-390.lovable.app/" }],
+  }),
 });
 
 const INTRO_LINE = "Designing identities people remember.";
