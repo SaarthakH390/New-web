@@ -6,17 +6,18 @@ export const Route = createFileRoute("/archive")({
 });
 
 const PROJECTS = [
-  { id: "obsys", title: "Obsys", year: "2025", category: "Identity System", blurb: "An identity system exploring controlled chaos and digital mythology.", tags: ["Identity", "System", "Type"], href: "https://behance.net/" },
-  { id: "null-theory", title: "Null Theory", year: "2025", category: "Creative Direction", blurb: "A visual essay on absence, signal loss, and the architecture of silence.", tags: ["Direction", "Editorial"], href: "https://behance.net/" },
-  { id: "ethos", title: "Ethos", year: "2024", category: "Brand World", blurb: "A philosophical brand world built on restraint, repetition, and ritual.", tags: ["Brand", "World"], href: "https://behance.net/" },
-  { id: "kairo", title: "Kairo", year: "2024", category: "Motion / Identity", blurb: "Time-based identity built around tempo, anticipation, and cinematic pacing.", tags: ["Motion", "Identity"], href: "https://behance.net/" },
-  { id: "project-390", title: "Project 390", year: "2024", category: "Self-Initiated", blurb: "The founding document. A manifesto disguised as a design system.", tags: ["Manifesto", "System"], href: "https://behance.net/" },
-  { id: "void-archive", title: "Void Archive", year: "2023", category: "Experimental Web", blurb: "A non-linear archive of forgotten interfaces and broken transmissions.", tags: ["Web", "Archive"], href: "https://behance.net/" },
+  { id: "ignite", title: "IGNITE", year: "2025", category: "Brand Identity", blurb: "A bold brand identity inspired by heat, energy, movement, and modern desert aesthetics. Sharp typography, powerful contrast, premium contemporary identity language.", tags: ["Identity", "Logo", "Branding"], href: "https://www.behance.net/gallery/211579151/IGNITE-LOGO-DESIGN-German-Desert-Brand" },
+  { id: "obsys", title: "Obsys", year: "2025", category: "Identity System", blurb: "An identity system exploring controlled chaos and digital mythology.", tags: ["Identity", "System", "Type"], href: "https://www.behance.net/saarthagaming" },
+  { id: "null-theory", title: "Null Theory", year: "2025", category: "Creative Direction", blurb: "A visual essay on absence, signal loss, and the architecture of silence.", tags: ["Direction", "Editorial"], href: "https://www.behance.net/saarthagaming" },
+  { id: "ethos", title: "Ethos", year: "2024", category: "Brand World", blurb: "A philosophical brand world built on restraint, repetition, and ritual.", tags: ["Brand", "World"], href: "https://www.behance.net/saarthagaming" },
+  { id: "kairo", title: "Kairo", year: "2024", category: "Motion / Identity", blurb: "Time-based identity built around tempo, anticipation, and cinematic pacing.", tags: ["Motion", "Identity"], href: "https://www.behance.net/saarthagaming" },
+  { id: "project-390", title: "Project 390", year: "2024", category: "Self-Initiated", blurb: "The founding document. A manifesto disguised as a design system.", tags: ["Manifesto", "System"], href: "https://www.behance.net/saarthagaming" },
+  { id: "void-archive", title: "Void Archive", year: "2023", category: "Experimental Web", blurb: "A non-linear archive of forgotten interfaces and broken transmissions.", tags: ["Web", "Archive"], href: "https://www.behance.net/saarthagaming" },
 ];
 
 function Archive() {
   return (
-    <div className="relative min-h-screen">
+    <main className="relative min-h-screen">
       {/* Header */}
       <header className="fixed top-0 inset-x-0 z-50 mix-blend-difference">
         <div className="flex items-center justify-between px-5 md:px-10 py-5">
@@ -122,6 +123,6 @@ function Archive() {
           </Link>
         </div>
       </section>
-    </div>
+    </main>
   );
 }
