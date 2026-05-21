@@ -134,8 +134,8 @@ function Hero() {
     <section className="relative min-h-screen w-full overflow-hidden scanlines flex flex-col justify-between pt-28 pb-10 px-5 md:px-10">
       {/* Atmospheric backdrop */}
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute -top-40 -left-40 w-[60vw] h-[60vw] rounded-full bg-signal/10 blur-[140px]" />
-        <div className="absolute -bottom-40 -right-20 w-[50vw] h-[50vw] rounded-full bg-foreground/5 blur-[160px]" />
+        <div className="absolute -top-40 -left-40 w-[60vw] h-[60vw] rounded-full bg-signal/15 blur-[160px]" />
+        <div className="absolute -bottom-40 -right-20 w-[50vw] h-[50vw] rounded-full bg-[oklch(0.38_0.16_275)]/30 blur-[180px]" />
         <div className="absolute inset-0 opacity-[0.04] [background-image:linear-gradient(to_right,white_1px,transparent_1px),linear-gradient(to_bottom,white_1px,transparent_1px)] [background-size:80px_80px]" />
         {/* blurred ghost text */}
         <div className="absolute inset-0 flex items-center justify-center select-none">
@@ -151,22 +151,22 @@ function Hero() {
         </div>
         <div>
           <div className="text-foreground/40 mb-1">[ 002 ]</div>
-          <div>Mumbai / 19.0760°N</div>
+          <div>Mumbai, India</div>
         </div>
         <div className="hidden md:block">
           <div className="text-foreground/40 mb-1">[ 003 ]</div>
-          <div>Est. MMXXIII</div>
+          <div>Designer / Age 17</div>
         </div>
         <div className="hidden md:block text-right">
           <div className="text-foreground/40 mb-1">[ 004 ]</div>
-          <div className="text-signal">● Online</div>
+          <div className="text-signal">● Available</div>
         </div>
       </div>
 
       {/* Headline */}
       <div className="relative max-w-[1600px]">
         <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground mb-6">
-          / transmission 01 — manifesto
+          / 001 — introduction
         </div>
         <h1 className="font-display font-medium leading-[0.92] tracking-tight text-[14vw] md:text-[10vw]">
           <AnimatePresence mode="wait">
@@ -187,11 +187,11 @@ function Hero() {
       {/* Bottom row */}
       <div className="relative grid grid-cols-1 md:grid-cols-12 gap-8 items-end">
         <p className="md:col-span-5 text-base md:text-lg leading-relaxed text-muted-foreground max-w-md">
-          Saarthak Humbe is a 17-year-old designer, creator, and visual thinker from Mumbai building cinematic brand identities, experimental web experiences, and emotionally immersive digital worlds.
+          Saarthak Humbe is a 17-year-old designer from Mumbai focused on brand identity, visual systems, and cinematic digital experiences.
         </p>
         <div className="md:col-span-4 font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground leading-[2]">
-          Brand Identity / Creative Direction /<br />
-          Motion / Visual Systems / Experimental Web
+          Brand Identity / Visual Systems /<br />
+          Experimental Web / UI · UX
         </div>
         <div className="md:col-span-3 flex flex-wrap gap-2 md:justify-end">
           <Link to="/archive" className="group inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.25em] bg-foreground text-background px-4 py-3 hover:bg-signal transition-colors">
@@ -199,7 +199,7 @@ function Hero() {
             <span className="group-hover:translate-x-1 transition-transform">→</span>
           </Link>
           <Link to="/archive" className="font-mono text-[11px] uppercase tracking-[0.25em] border border-foreground/30 text-foreground px-4 py-3 hover:border-signal hover:text-signal transition-colors">
-            Enter Archive
+            Archive
           </Link>
           <a href="#about" className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground px-2 py-3 hover:text-foreground transition-colors">
             About 390
@@ -211,7 +211,7 @@ function Hero() {
 }
 
 function Marquee() {
-  const items = ["VISUAL SYSTEMS", "ATMOSPHERE", "IDENTITY", "MEMORY", "WORLD-BUILDING", "MOTION", "ARCHIVE 390", "TRANSMISSION 01"];
+  const items = ["BRAND IDENTITY", "VISUAL SYSTEMS", "EXPERIMENTAL WEB", "MEMORY", "CINEMA", "EMOTION", "390 — SAARTHAK HUMBE"];
   const loop = [...items, ...items, ...items];
   return (
     <div className="border-y border-border overflow-hidden py-5 bg-background">
@@ -219,7 +219,7 @@ function Marquee() {
         {loop.map((t, i) => (
           <span key={i} className="font-display font-medium text-3xl md:text-5xl mx-8 flex items-center gap-8">
             {t}
-            <span className="text-signal text-2xl">✷</span>
+            <span className="text-signal text-2xl">✦</span>
           </span>
         ))}
       </div>
