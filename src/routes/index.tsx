@@ -1,46 +1,41 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform, AnimatePresence } from "motion/react";
+import portrait from "@/assets/portrait.jpg";
 
 export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const INTRO_LINES = [
-  "The internet forgot how to feel.",
-  "Design should leave a psychological afterimage.",
-  "Broadcasting visual systems from the underground internet.",
-];
+const INTRO_LINE = "Designing identities people remember.";
 
 const ROTATING = [
-  "DESIGNING DIGITAL ATMOSPHERES FOR THE NEXT INTERNET ERA.",
-  "NOT JUST VISUALS. MEMORY.",
-  "DESIGN AS WORLD-BUILDING.",
   "BUILDING IDENTITIES PEOPLE REMEMBER.",
-  "THE INTERNET NEEDS ATMOSPHERE.",
+  "DESIGNING VISUALS WITH EMOTION.",
+  "MINIMAL VISUALS. MAXIMUM FEELING.",
+  "CREATING CINEMATIC DIGITAL EXPERIENCES.",
+  "VISUAL IDENTITY FOR THE MODERN INTERNET.",
 ];
 
-const KEYWORDS = ["IDENTITY", "ATMOSPHERE", "MEMORY", "SYSTEMS", "CULTURE", "MOTION", "WORLD-BUILDING"];
+const KEYWORDS = ["IDENTITY", "EMOTION", "MEMORY", "SYSTEMS", "CINEMA", "CRAFT"];
 
-const MANIFESTO = [
+const PERSPECTIVE = [
   "GOOD DESIGN CREATES MEMORY.",
-  "THE INTERNET DOESN'T NEED MORE NOISE.",
-  "IDENTITY IS ATMOSPHERE.",
-  "DESIGN SHOULD FEEL ALIVE.",
-  "CREATIVITY WITHOUT EMOTION IS DECORATION.",
-  "THE FUTURE OF DESIGN IS CULTURAL.",
-  "VISUALS SHOULD LEAVE AFTERIMAGES.",
+  "VISUALS SHOULD FEEL HUMAN.",
+  "IDENTITY IS MORE THAN AESTHETICS.",
+  "DESIGN SHOULD LEAVE AN IMPRESSION.",
+  "EMOTION MAKES VISUALS MEMORABLE.",
+  "STRONG IDENTITIES FEEL TIMELESS.",
+  "CREATIVITY SHOULD FEEL INTENTIONAL.",
 ];
 
 const DISCIPLINES = [
   "Brand Identity",
-  "Creative Direction",
-  "Motion Design",
-  "Visual Storytelling",
   "Experimental Web Design",
-  "Digital World-Building",
-  "Content Design",
-  "Creative Systems",
+  "Visual Systems",
+  "UI / UX Design",
+  "Branding",
+  "Web Experiences",
 ];
 
 const FEATURED = [
@@ -50,7 +45,7 @@ const FEATURED = [
 ];
 
 function Intro({ onDone }: { onDone: () => void }) {
-  const line = INTRO_LINES[1];
+  const line = INTRO_LINE;
   const [progress, setProgress] = useState(0);
   useEffect(() => {
     let raf = 0;
@@ -74,14 +69,14 @@ function Intro({ onDone }: { onDone: () => void }) {
       className="fixed inset-0 z-[200] flex flex-col items-center justify-center bg-background scanlines overflow-hidden"
     >
       <div className="absolute inset-x-0 top-6 flex items-center justify-between px-6 font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
-        <span>390 // archive</span>
-        <span className="flicker text-signal">● transmission</span>
-        <span>v.01 / mumbai</span>
+        <span>390 — saarthak humbe</span>
+        <span className="text-signal">● now loading</span>
+        <span>mumbai, india</span>
       </div>
 
       <div className="text-center px-6">
         <div className="font-mono text-[10px] uppercase tracking-[0.4em] text-muted-foreground mb-8">
-          [ initializing visual system ]
+          [ a creative portfolio ]
         </div>
         <motion.h1
           initial={{ opacity: 0, y: 20, filter: "blur(10px)" }}
@@ -95,7 +90,7 @@ function Intro({ onDone }: { onDone: () => void }) {
 
       <div className="absolute bottom-10 inset-x-0 px-6">
         <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground mb-2">
-          <span>booting transmission</span>
+          <span>entering 390</span>
           <span>{Math.floor(progress * 100).toString().padStart(3, "0")}%</span>
         </div>
         <div className="h-px w-full bg-border relative overflow-hidden">
@@ -116,11 +111,11 @@ function Nav() {
         <nav className="hidden md:flex items-center gap-8 font-mono text-[11px] uppercase tracking-[0.25em]">
           <a href="#work">Work</a>
           <a href="#about">About</a>
-          <a href="#manifesto">Manifesto</a>
+          <a href="#perspective">Perspective</a>
           <a href="#contact">Contact</a>
         </nav>
         <Link to="/archive" className="font-mono text-[11px] uppercase tracking-[0.25em] border border-foreground/40 px-3 py-1.5 hover:bg-foreground hover:text-background transition-colors">
-          Enter Archive →
+          Archive →
         </Link>
       </div>
     </header>
