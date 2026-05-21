@@ -1,7 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform, AnimatePresence } from "motion/react";
+import { useServerFn } from "@tanstack/react-start";
 import portrait from "@/assets/portrait.png";
+import workObsys from "@/assets/work-obsys.jpg";
+import workNull from "@/assets/work-null.jpg";
+import workEthos from "@/assets/work-ethos.jpg";
+import workIgnite from "@/assets/work-ignite.jpg";
+import { sendContact } from "@/lib/contact.functions";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -39,9 +45,10 @@ const DISCIPLINES = [
 ];
 
 const FEATURED = [
-  { id: "obsys", title: "Obsys", category: "Identity System", blurb: "An identity system exploring controlled chaos and digital mythology.", href: "https://behance.net/" },
-  { id: "null-theory", title: "Null Theory", category: "Creative Direction", blurb: "A visual essay on absence, signal loss, and the architecture of silence.", href: "https://behance.net/" },
-  { id: "ethos", title: "Ethos", category: "Brand World", blurb: "A philosophical brand world built on restraint, repetition, and ritual.", href: "https://behance.net/" },
+  { id: "ignite", title: "IGNITE", category: "Brand Identity", blurb: "A bold identity inspired by heat, energy, and modern desert aesthetics — sharp typography and powerful contrast.", href: "https://www.behance.net/gallery/211579151/IGNITE-LOGO-DESIGN-German-Desert-Brand", image: workIgnite },
+  { id: "obsys", title: "Obsys", category: "Identity System", blurb: "An identity system exploring controlled chaos and digital mythology.", href: "https://www.behance.net/saarthagaming", image: workObsys },
+  { id: "null-theory", title: "Null Theory", category: "Creative Direction", blurb: "A visual essay on absence, signal loss, and the architecture of silence.", href: "https://www.behance.net/saarthagaming", image: workNull },
+  { id: "ethos", title: "Ethos", category: "Brand World", blurb: "A philosophical brand world built on restraint, repetition, and ritual.", href: "https://www.behance.net/saarthagaming", image: workEthos },
 ];
 
 function Intro({ onDone }: { onDone: () => void }) {
