@@ -325,6 +325,7 @@ function ProjectCard({ p, i }: { p: typeof FEATURED[number]; i: number }) {
       href={p.href}
       target="_blank"
       rel="noreferrer"
+      aria-label={`${p.title} — ${p.category} project on Behance`}
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-100px" }}
@@ -332,23 +333,26 @@ function ProjectCard({ p, i }: { p: typeof FEATURED[number]; i: number }) {
       className="group relative block border border-border bg-card overflow-hidden"
     >
       <div className="relative aspect-[4/5] overflow-hidden bg-background">
-        {/* Poster visual */}
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="absolute inset-0 opacity-[0.7] [background:radial-gradient(circle_at_30%_30%,rgba(168,120,255,0.20),transparent_60%),radial-gradient(circle_at_70%_70%,rgba(120,90,200,0.12),transparent_60%)]" />
-          <span className="font-display font-bold text-[28vw] md:text-[12vw] leading-none text-foreground/[0.08] group-hover:text-foreground/[0.18] group-hover:blur-[2px] transition-all duration-700">
-            {p.title.slice(0, 2).toUpperCase()}
-          </span>
-        </div>
-        <div className="absolute inset-0 scanlines" />
+        <img
+          src={p.image}
+          alt={`${p.title} — ${p.category} by Saarthak Humbe (390)`}
+          width={1024}
+          height={1280}
+          loading="lazy"
+          className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
+        <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 mix-blend-overlay" style={{ background: "radial-gradient(circle at 50% 60%, color-mix(in oklch, var(--signal) 35%, transparent), transparent 70%)" }} />
+        <div className="absolute inset-0 scanlines opacity-60" />
         <div className="absolute top-4 left-4 right-4 flex justify-between font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
           <span>0{i + 1}</span>
           <span>{p.category}</span>
         </div>
         <div className="absolute bottom-0 left-0 right-0 p-5">
-          <div className="font-display font-medium text-3xl md:text-4xl tracking-tight">{p.title}</div>
+          <h3 className="font-display font-medium text-3xl md:text-4xl tracking-tight">{p.title}</h3>
           <div className="mt-2 text-sm text-muted-foreground max-w-md">{p.blurb}</div>
         </div>
-        <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
+        <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
           <span className="font-mono text-[10px] uppercase tracking-[0.25em] bg-signal text-background px-2 py-1">↗ Behance</span>
         </div>
       </div>
@@ -358,14 +362,14 @@ function ProjectCard({ p, i }: { p: typeof FEATURED[number]; i: number }) {
 
 function Work() {
   return (
-    <section id="work" className="relative py-32 md:py-48 px-5 md:px-10">
+    <section id="work" aria-labelledby="work-heading" className="relative py-32 md:py-48 px-5 md:px-10">
       <div className="max-w-[1600px] mx-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
           <div>
             <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground mb-4">
               / 003 — archive
             </div>
-            <h2 className="font-display font-medium text-[10vw] md:text-[6vw] leading-[0.95] tracking-tight">
+            <h2 id="work-heading" className="font-display font-medium text-[10vw] md:text-[6vw] leading-[0.95] tracking-tight">
               SELECTED<br />
               <span className="text-stroke">WORK</span>
             </h2>
@@ -375,7 +379,7 @@ function Work() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
           {FEATURED.map((p, i) => <ProjectCard key={p.id} p={p} i={i} />)}
         </div>
       </div>
@@ -386,13 +390,15 @@ function Work() {
 function ManifestoLine({ text, i }: { text: string; i: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const x = useTransform(scrollYProgress, [0, 1], i % 2 ? [60, -60] : [-60, 60]);
-  const opacity = useTransform(scrollYProgress, [0, 0.3, 0.7, 1], [0.2, 1, 1, 0.2]);
+  const x = useTransform(scrollYProgress, [0, 1], i % 2 ? [20, -20] : [-20, 20]);
+  const opacity = useTransform(scrollYProgress, [0, 0.3, 0.7, 1], [0.35, 1, 1, 0.35]);
   return (
-    <motion.div ref={ref} style={{ x, opacity }} className="border-b border-border py-6 md:py-8 overflow-hidden">
-      <div className="font-display font-medium text-[9vw] md:text-[7vw] leading-[0.95] tracking-tight whitespace-nowrap">
-        <span className="text-muted-foreground font-mono text-sm mr-6 align-middle">0{i + 1}</span>
-        {text}
+    <motion.div ref={ref} style={{ x, opacity }} className="border-b border-border py-6 md:py-10">
+      <div className="flex items-baseline gap-4 md:gap-6">
+        <span className="text-muted-foreground font-mono text-[10px] md:text-xs flex-shrink-0">0{i + 1}</span>
+        <p className="font-display font-medium text-[7vw] md:text-[4.5vw] leading-[1.02] tracking-tight break-words">
+          {text}
+        </p>
       </div>
     </motion.div>
   );
