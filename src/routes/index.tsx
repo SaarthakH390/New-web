@@ -1,13 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform, AnimatePresence } from "motion/react";
-import { useServerFn } from "@tanstack/react-start";
 import portrait from "@/assets/portrait.png";
 import workObsys from "@/assets/work-obsys.jpg";
 import workNull from "@/assets/work-null.jpg";
 import workEthos from "@/assets/work-ethos.jpg";
 import workIgnite from "@/assets/work-ignite.jpg";
-import { sendContact } from "@/lib/contact.functions";
 
 export const Route = createFileRoute("/")({
   component: Index,
