@@ -464,10 +464,52 @@ function Disciplines() {
   );
 }
 
+const SOCIALS = [
+  { label: "Email", value: "saarthakgaming390@gmail.com", href: "mailto:saarthakgaming390@gmail.com" },
+  { label: "Instagram", value: "@saarthak.design", href: "https://www.instagram.com/saarthak.design/" },
+  { label: "Behance", value: "behance.net/saarthagaming", href: "https://www.behance.net/saarthagaming" },
+  { label: "LinkedIn", value: "saarthak-humbe", href: "https://linkedin.com/in/saarthak-humbe-4662253a0" },
+  { label: "YouTube", value: "youtube channel", href: "https://www.youtube.com/channel/UCP7JoU8EVxl6XAF-ILGunSA" },
+];
+
+type FormState = "idle" | "loading" | "success" | "error";
+
 function Contact() {
-  const [sent, setSent] = useState(false);
+  const send = useServerFn(sendContact);
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [state, setState] = useState<FormState>("idle");
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  const onSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (state === "loading") return;
+    setErrorMsg(null);
+    if (!name.trim() || !email.trim() || message.trim().length < 5) {
+      setErrorMsg("Please fill in all fields with a real message.");
+      setState("error");
+      return;
+    }
+    setState("loading");
+    try {
+      const res = await send({ data: { name: name.trim(), email: email.trim(), message: message.trim() } });
+      if (res.ok) {
+        setState("success");
+        setName(""); setEmail(""); setMessage("");
+      } else {
+        setErrorMsg(res.error);
+        setState("error");
+      }
+    } catch (err) {
+      console.error(err);
+      setErrorMsg("Transmission failed. Please try again.");
+      setState("error");
+    }
+  };
+
   return (
-    <section id="contact" className="relative py-32 md:py-48 px-5 md:px-10 overflow-hidden">
+    <section id="contact" aria-labelledby="contact-heading" className="relative py-32 md:py-48 px-5 md:px-10 overflow-hidden">
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[80vw] h-[80vw] rounded-full bg-signal/[0.08] blur-[200px]" />
       </div>
@@ -475,79 +517,103 @@ function Contact() {
         <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground mb-8">
           / 006 — contact
         </div>
-        <h2 className="font-display font-medium text-[14vw] md:text-[10vw] leading-[0.9] tracking-tight">
+        <h2 id="contact-heading" className="font-display font-medium text-[12vw] md:text-[9vw] leading-[0.95] tracking-tight">
           LET'S MAKE<br />
           SOMETHING <span className="text-signal">QUIET</span>.
         </h2>
         <p className="mt-10 max-w-xl text-base md:text-lg text-muted-foreground leading-relaxed">
-          Open to collaborations, identity work, and slow conversations about design. Write below, or reach out through any channel.
+          Open to brand identity work, freelance design collaborations, and slow conversations about modern branding. Write below, or reach out through any channel.
         </p>
 
         <div className="mt-16 grid grid-cols-1 md:grid-cols-12 gap-12">
           {/* Form */}
-          <form
-            onSubmit={(e) => { e.preventDefault(); setSent(true); }}
-            className="md:col-span-7 space-y-8"
-          >
+          <form onSubmit={onSubmit} className="md:col-span-7 space-y-7" noValidate>
             <div className="border-t border-border pt-5">
-              <label className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground block mb-3">your email</label>
+              <label htmlFor="contact-name" className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground block mb-3">your name</label>
               <input
-                type="email"
+                id="contact-name"
+                type="text"
                 required
-                maxLength={200}
-                placeholder="you@somewhere.com"
-                className="w-full bg-transparent border-0 border-b border-border/60 focus:border-signal outline-none py-3 font-display text-2xl md:text-3xl tracking-tight placeholder:text-muted-foreground/40 transition-colors"
+                maxLength={100}
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Your name"
+                autoComplete="name"
+                disabled={state === "loading"}
+                className="w-full bg-transparent border-0 border-b border-border/60 focus:border-signal outline-none py-3 font-display text-xl md:text-2xl tracking-tight placeholder:text-muted-foreground/40 transition-colors"
               />
             </div>
             <div className="border-t border-border pt-5">
-              <label className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground block mb-3">your message</label>
+              <label htmlFor="contact-email" className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground block mb-3">your email</label>
+              <input
+                id="contact-email"
+                type="email"
+                required
+                maxLength={255}
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@somewhere.com"
+                autoComplete="email"
+                disabled={state === "loading"}
+                className="w-full bg-transparent border-0 border-b border-border/60 focus:border-signal outline-none py-3 font-display text-xl md:text-2xl tracking-tight placeholder:text-muted-foreground/40 transition-colors"
+              />
+            </div>
+            <div className="border-t border-border pt-5">
+              <label htmlFor="contact-message" className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground block mb-3">your message</label>
               <textarea
+                id="contact-message"
                 required
                 maxLength={2000}
                 rows={4}
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
                 placeholder="Tell me what you're working on…"
-                className="w-full bg-transparent border-0 border-b border-border/60 focus:border-signal outline-none py-3 font-display text-xl md:text-2xl tracking-tight placeholder:text-muted-foreground/40 resize-none transition-colors"
+                disabled={state === "loading"}
+                className="w-full bg-transparent border-0 border-b border-border/60 focus:border-signal outline-none py-3 font-display text-lg md:text-xl tracking-tight placeholder:text-muted-foreground/40 resize-none transition-colors"
               />
             </div>
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center gap-4">
               <button
                 type="submit"
-                className="group inline-flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.25em] bg-foreground text-background px-5 py-4 hover:bg-signal transition-colors"
+                disabled={state === "loading" || state === "success"}
+                className="group inline-flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.25em] bg-foreground text-background px-5 py-4 hover:bg-signal hover:shadow-[0_0_30px_-5px_var(--signal)] disabled:opacity-60 disabled:cursor-not-allowed transition-all"
               >
-                {sent ? "Message received" : "Send message"}
+                {state === "loading" ? "Transmitting…" : state === "success" ? "Signal transmitted" : "Send message"}
                 <span className="group-hover:translate-x-1 transition-transform">→</span>
               </button>
-              <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
-                {sent ? "I'll be in touch soon." : "Usually replies within 48h"}
+              <span className="font-mono text-[10px] uppercase tracking-[0.3em]" aria-live="polite">
+                {state === "success" && <span className="text-signal">● Signal transmitted successfully.</span>}
+                {state === "error" && <span className="text-destructive">● {errorMsg ?? "Something went wrong."}</span>}
+                {(state === "idle" || state === "loading") && (
+                  <span className="text-muted-foreground">
+                    {state === "loading" ? "Sending transmission…" : "Usually replies within 48h"}
+                  </span>
+                )}
               </span>
             </div>
           </form>
 
           {/* Channels */}
-          <div className="md:col-span-5 space-y-2">
+          <nav aria-label="Social channels" className="md:col-span-5 space-y-2">
             <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground mb-4 border-t border-border pt-5">
               elsewhere
             </div>
-            {[
-              { label: "Email", value: "hello@390.studio", href: "mailto:hello@390.studio" },
-              { label: "Instagram", value: "@saarthak.390", href: "https://instagram.com/" },
-              { label: "Behance", value: "behance.net/390", href: "https://behance.net/" },
-              { label: "YouTube", value: "youtube.com/@390", href: "https://youtube.com/" },
-            ].map((s) => (
+            {SOCIALS.map((s) => (
               <a
                 key={s.label}
                 href={s.href}
-                target="_blank"
+                target={s.href.startsWith("mailto:") ? undefined : "_blank"}
                 rel="noreferrer"
-                className="group flex items-baseline justify-between border-b border-border/60 py-4 hover:border-signal transition-colors"
+                aria-label={`${s.label}: ${s.value}`}
+                className="group flex items-baseline justify-between gap-4 border-b border-border/60 py-4 hover:border-signal transition-colors"
               >
-                <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">{s.label}</span>
-                <span className="font-display text-lg md:text-xl tracking-tight text-foreground group-hover:text-signal transition-colors">
+                <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground group-hover:text-signal transition-colors">{s.label}</span>
+                <span className="font-display text-base md:text-lg tracking-tight text-foreground group-hover:text-signal transition-colors text-right truncate">
                   {s.value} <span className="opacity-60">↗</span>
                 </span>
               </a>
             ))}
-          </div>
+          </nav>
         </div>
       </div>
     </section>
