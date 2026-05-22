@@ -647,6 +647,62 @@ function Footer() {
   );
 }
 
+function CinematicCursor() {
+  const dotRef = useRef<HTMLDivElement>(null);
+  const ringRef = useRef<HTMLDivElement>(null);
+  const labelRef = useRef<HTMLSpanElement>(null);
+  const [enabled, setEnabled] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const fine = window.matchMedia("(pointer: fine)").matches;
+    if (!fine) return;
+    setEnabled(true);
+    document.documentElement.style.cursor = "none";
+
+    let mx = window.innerWidth / 2, my = window.innerHeight / 2;
+    let rx = mx, ry = my;
+    let raf = 0;
+
+    const onMove = (e: MouseEvent) => {
+      mx = e.clientX; my = e.clientY;
+      if (dotRef.current) dotRef.current.style.transform = `translate3d(${mx}px, ${my}px, 0) translate(-50%, -50%)`;
+      const target = e.target as HTMLElement | null;
+      const hov = target?.closest('a, button, [data-cursor]') as HTMLElement | null;
+      const label = hov?.getAttribute('data-cursor') ?? (hov?.tagName === 'A' ? 'view' : hov?.tagName === 'BUTTON' ? 'enter' : '');
+      if (ringRef.current) ringRef.current.dataset.hover = hov ? "1" : "0";
+      if (labelRef.current) labelRef.current.textContent = label;
+    };
+    const tick = () => {
+      rx += (mx - rx) * 0.18;
+      ry += (my - ry) * 0.18;
+      if (ringRef.current) ringRef.current.style.transform = `translate3d(${rx}px, ${ry}px, 0) translate(-50%, -50%)`;
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    window.addEventListener("mousemove", onMove, { passive: true });
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("mousemove", onMove);
+      document.documentElement.style.cursor = "";
+    };
+  }, []);
+
+  if (!enabled) return null;
+  return (
+    <>
+      <div ref={dotRef} className="pointer-events-none fixed top-0 left-0 z-[300] w-1.5 h-1.5 rounded-full bg-signal mix-blend-difference" />
+      <div
+        ref={ringRef}
+        className="pointer-events-none fixed top-0 left-0 z-[299] flex items-center justify-center rounded-full border border-signal/60 backdrop-blur-[2px] transition-[width,height,background-color,opacity] duration-300 data-[hover='1']:w-20 data-[hover='1']:h-20 data-[hover='1']:bg-signal/15 w-9 h-9"
+        style={{ boxShadow: "0 0 30px -8px var(--signal)" }}
+      >
+        <span ref={labelRef} className="font-mono text-[9px] uppercase tracking-[0.25em] text-foreground" />
+      </div>
+    </>
+  );
+}
+
 function Index() {
   const [ready, setReady] = useState(false);
   useEffect(() => {
@@ -662,6 +718,7 @@ function Index() {
   return (
     <div className="relative">
       <AnimatePresence>{!ready && <Intro onDone={handleDone} />}</AnimatePresence>
+      <CinematicCursor />
       <Nav />
       <main>
         <Hero />
