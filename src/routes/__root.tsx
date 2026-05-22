@@ -82,14 +82,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:site", content: "@390" },
       { name: "twitter:title", content: "Saarthak Humbe" },
       { name: "twitter:description", content: "Saarthak Humbe (390) is a Mumbai-based brand identity and visual designer creating cinematic digital experiences, modern branding systems, and emotionally immersive visual identities." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/cdaa00fe-6ab7-4331-ae6d-0518ef6d92bc/id-preview-fd275bf9--783da31c-731f-4125-9212-154d0dacdb1e.lovable.app-1779376732342.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/cdaa00fe-6ab7-4331-ae6d-0518ef6d92bc/id-preview-fd275bf9--783da31c-731f-4125-9212-154d0dacdb1e.lovable.app-1779376732342.png" },
+      { property: "og:image", content: "https://res.cloudinary.com/dejsjr4bq/image/upload/v1779430843/PFP_2_2-min_so9h9o.webp" },
+      { name: "twitter:image", content: "https://res.cloudinary.com/dejsjr4bq/image/upload/v1779430843/PFP_2_2-min_so9h9o.webp" },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
+      { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {

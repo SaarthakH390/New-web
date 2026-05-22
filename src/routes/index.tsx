@@ -1,11 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform, AnimatePresence } from "motion/react";
-import portrait from "@/assets/portrait.png";
-import workIgnite from "@/assets/ignite.png";
-import workObsys from "@/assets/work-obsys.jpg";
-import workNull from "@/assets/work-null.jpg";
-import workEthos from "@/assets/work-ethos.jpg";
+
+const portrait = "https://res.cloudinary.com/dejsjr4bq/image/upload/v1779430843/PFP_2_2-min_so9h9o.webp";
+const workKyo = "https://res.cloudinary.com/dejsjr4bq/image/upload/v1779429934/Artboard_6_k9vipm.webp";
+const workIgnite = "https://res.cloudinary.com/dejsjr4bq/image/upload/v1779429901/a228b6211579151.6725b90f2853f_wd8jrf.webp";
+const workGreenPulse = "https://res.cloudinary.com/dejsjr4bq/image/upload/v1779429910/13745d207895769.66e5506392610_rv8r0v.webp";
+const workStreetSpice = "https://res.cloudinary.com/dejsjr4bq/image/upload/v1779429928/4d0b91206123275.66c700aee1c6b_afb1dh.webp";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -75,15 +76,15 @@ const DISCIPLINES = [
   "Experimental Web Design",
   "Visual Systems",
   "UI / UX Design",
+  "Web Design",
   "Branding",
-  "Web Experiences",
 ];
 
 const FEATURED = [
-  { id: "ignite", title: "IGNITE", category: "Brand Identity", blurb: "A bold brand identity inspired by heat, energy, movement, and modern desert aesthetics — sharp typography, powerful contrast, and a premium contemporary identity language.", href: "https://www.behance.net/gallery/211579151/IGNITE-LOGO-DESIGN-German-Desert-Brand", image: workIgnite },
-  { id: "obsys", title: "Obsys", category: "Identity System", blurb: "An identity system exploring controlled chaos and digital mythology.", href: "https://www.behance.net/saarthagaming", image: workObsys },
-  { id: "null-theory", title: "Null Theory", category: "Creative Direction", blurb: "A visual essay on absence, signal loss, and the architecture of silence.", href: "https://www.behance.net/saarthagaming", image: workNull },
-  { id: "ethos", title: "Ethos", category: "Brand World", blurb: "A philosophical brand world built on restraint, repetition, and ritual.", href: "https://www.behance.net/saarthagaming", image: workEthos },
+  { id: "kyo", title: "KYO", category: "Brand Identity", blurb: "Enter focus. Stay in flow. KYO is the switch that helps you take control of your attention and step into your best state of work.", href: "https://www.behance.net/gallery/249820935/KYO", image: workKyo },
+  { id: "ignite", title: "IGNITE", category: "Brand Identity", blurb: "Identity for a German dessert brand — premium, structured, recognizable. Made for adults, built around fame grounded in realism.", href: "https://www.behance.net/gallery/211579151/IGNITE-LOGO-DESIGN-German-Desert-Brand", image: workIgnite },
+  { id: "greenpulse", title: "GreenPulse", category: "Brand Identity", blurb: "An identity for a brand where technology and sustainability coexist — built to minimize waste, conserve energy, and promote eco-friendly practices.", href: "https://www.behance.net/gallery/207895769/GreenPulse-Logo-Design", image: workGreenPulse },
+  { id: "street-spice", title: "Street Spice", category: "Brand Identity", blurb: "A vibrant fast-food identity for an authentic Mumbai street food chain — quality, authenticity, and a modern twist on the everyday.", href: "https://www.behance.net/gallery/206123275/Street-Spice-Logo-Design", image: workStreetSpice },
 ];
 
 function Intro({ onDone }: { onDone: () => void }) {
@@ -498,6 +499,35 @@ function Disciplines() {
 }
 
 function Contact() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+
+  const onSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!name.trim() || !email.trim() || !message.trim()) return;
+    setStatus("sending");
+    try {
+      const res = await fetch("https://formsubmit.co/ajax/sarthakkhumbe@gmail.com", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name,
+          email,
+          message,
+          _subject: `390 — new transmission from ${name}`,
+          _template: "table",
+        }),
+      });
+      if (!res.ok) throw new Error("network");
+      setStatus("sent");
+      setName(""); setEmail(""); setMessage("");
+    } catch {
+      setStatus("error");
+    }
+  };
+
   return (
     <section id="contact" className="relative py-32 md:py-48 px-5 md:px-10 overflow-hidden">
       <div className="absolute inset-0 pointer-events-none">
@@ -514,6 +544,48 @@ function Contact() {
         <p className="mt-10 max-w-xl text-base md:text-lg text-muted-foreground leading-relaxed">
           Open to brand identity collaborations, freelance design work, and slow conversations about visual systems. Reach out through any channel below.
         </p>
+
+        <form onSubmit={onSubmit} className="mt-16 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 border-t border-border pt-10" noValidate>
+          <div className="md:col-span-5 space-y-6">
+            <div>
+              <label htmlFor="c-name" className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground block mb-2">Name</label>
+              <input
+                id="c-name" type="text" required maxLength={120} value={name} onChange={(e) => setName(e.target.value)}
+                className="w-full bg-transparent border-b border-border focus:border-signal outline-none py-3 font-display text-xl text-foreground placeholder:text-foreground/30 transition-colors"
+                placeholder="Your name"
+              />
+            </div>
+            <div>
+              <label htmlFor="c-email" className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground block mb-2">Email</label>
+              <input
+                id="c-email" type="email" required maxLength={200} value={email} onChange={(e) => setEmail(e.target.value)}
+                className="w-full bg-transparent border-b border-border focus:border-signal outline-none py-3 font-display text-xl text-foreground placeholder:text-foreground/30 transition-colors"
+                placeholder="you@domain.com"
+              />
+            </div>
+          </div>
+          <div className="md:col-span-7 flex flex-col">
+            <label htmlFor="c-message" className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground block mb-2">Message</label>
+            <textarea
+              id="c-message" required maxLength={2000} rows={6} value={message} onChange={(e) => setMessage(e.target.value)}
+              className="w-full flex-1 bg-transparent border border-border focus:border-signal outline-none p-4 font-display text-lg text-foreground placeholder:text-foreground/30 transition-colors resize-none"
+              placeholder="Tell me about the project, the feeling, the ambition…"
+            />
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
+              <div className="font-mono text-[10px] uppercase tracking-[0.3em] min-h-[1em]">
+                {status === "sending" && <span className="text-muted-foreground">● transmitting…</span>}
+                {status === "sent" && <span className="text-signal">● signal transmitted successfully.</span>}
+                {status === "error" && <span className="text-destructive">● transmission failed — try email instead.</span>}
+              </div>
+              <button
+                type="submit" disabled={status === "sending"}
+                className="group inline-flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.3em] bg-foreground text-background px-6 py-4 hover:bg-signal transition-colors disabled:opacity-50"
+              >
+                {status === "sending" ? "Sending" : "Transmit"} <span className="group-hover:translate-x-1 transition-transform">→</span>
+              </button>
+            </div>
+          </div>
+        </form>
 
         <div className="mt-16">
           <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground mb-4 border-t border-border pt-5">
@@ -575,6 +647,62 @@ function Footer() {
   );
 }
 
+function CinematicCursor() {
+  const dotRef = useRef<HTMLDivElement>(null);
+  const ringRef = useRef<HTMLDivElement>(null);
+  const labelRef = useRef<HTMLSpanElement>(null);
+  const [enabled, setEnabled] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const fine = window.matchMedia("(pointer: fine)").matches;
+    if (!fine) return;
+    setEnabled(true);
+    document.documentElement.style.cursor = "none";
+
+    let mx = window.innerWidth / 2, my = window.innerHeight / 2;
+    let rx = mx, ry = my;
+    let raf = 0;
+
+    const onMove = (e: MouseEvent) => {
+      mx = e.clientX; my = e.clientY;
+      if (dotRef.current) dotRef.current.style.transform = `translate3d(${mx}px, ${my}px, 0) translate(-50%, -50%)`;
+      const target = e.target as HTMLElement | null;
+      const hov = target?.closest('a, button, [data-cursor]') as HTMLElement | null;
+      const label = hov?.getAttribute('data-cursor') ?? (hov?.tagName === 'A' ? 'view' : hov?.tagName === 'BUTTON' ? 'enter' : '');
+      if (ringRef.current) ringRef.current.dataset.hover = hov ? "1" : "0";
+      if (labelRef.current) labelRef.current.textContent = label;
+    };
+    const tick = () => {
+      rx += (mx - rx) * 0.18;
+      ry += (my - ry) * 0.18;
+      if (ringRef.current) ringRef.current.style.transform = `translate3d(${rx}px, ${ry}px, 0) translate(-50%, -50%)`;
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    window.addEventListener("mousemove", onMove, { passive: true });
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("mousemove", onMove);
+      document.documentElement.style.cursor = "";
+    };
+  }, []);
+
+  if (!enabled) return null;
+  return (
+    <>
+      <div ref={dotRef} className="pointer-events-none fixed top-0 left-0 z-[300] w-1.5 h-1.5 rounded-full bg-signal mix-blend-difference" />
+      <div
+        ref={ringRef}
+        className="pointer-events-none fixed top-0 left-0 z-[299] flex items-center justify-center rounded-full border border-signal/60 backdrop-blur-[2px] transition-[width,height,background-color,opacity] duration-300 data-[hover='1']:w-20 data-[hover='1']:h-20 data-[hover='1']:bg-signal/15 w-9 h-9"
+        style={{ boxShadow: "0 0 30px -8px var(--signal)" }}
+      >
+        <span ref={labelRef} className="font-mono text-[9px] uppercase tracking-[0.25em] text-foreground" />
+      </div>
+    </>
+  );
+}
+
 function Index() {
   const [ready, setReady] = useState(false);
   useEffect(() => {
@@ -590,6 +718,7 @@ function Index() {
   return (
     <div className="relative">
       <AnimatePresence>{!ready && <Intro onDone={handleDone} />}</AnimatePresence>
+      <CinematicCursor />
       <Nav />
       <main>
         <Hero />
