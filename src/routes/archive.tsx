@@ -16,13 +16,10 @@ export const Route = createFileRoute("/archive")({
 });
 
 const PROJECTS = [
-  { id: "ignite", title: "IGNITE", year: "2025", category: "Brand Identity", blurb: "A bold brand identity inspired by heat, energy, movement, and modern desert aesthetics — sharp typography and powerful contrast.", tags: ["Identity", "Logo", "Brand"], href: "https://www.behance.net/gallery/211579151/IGNITE-LOGO-DESIGN-German-Desert-Brand" },
-  { id: "obsys", title: "Obsys", year: "2025", category: "Identity System", blurb: "An identity system exploring controlled chaos and digital mythology.", tags: ["Identity", "System", "Type"], href: "https://www.behance.net/saarthagaming" },
-  { id: "null-theory", title: "Null Theory", year: "2025", category: "Creative Direction", blurb: "A visual essay on absence, signal loss, and the architecture of silence.", tags: ["Direction", "Editorial"], href: "https://www.behance.net/saarthagaming" },
-  { id: "ethos", title: "Ethos", year: "2024", category: "Brand World", blurb: "A philosophical brand world built on restraint, repetition, and ritual.", tags: ["Brand", "World"], href: "https://www.behance.net/saarthagaming" },
-  { id: "kairo", title: "Kairo", year: "2024", category: "Motion / Identity", blurb: "Time-based identity built around tempo, anticipation, and cinematic pacing.", tags: ["Motion", "Identity"], href: "https://www.behance.net/saarthagaming" },
-  { id: "project-390", title: "Project 390", year: "2024", category: "Self-Initiated", blurb: "The founding document. A manifesto disguised as a design system.", tags: ["Manifesto", "System"], href: "https://www.behance.net/saarthagaming" },
-  { id: "void-archive", title: "Void Archive", year: "2023", category: "Experimental Web", blurb: "A non-linear archive of forgotten interfaces and broken transmissions.", tags: ["Web", "Archive"], href: "https://www.behance.net/saarthagaming" },
+  { id: "kyo", title: "KYO", year: "2025", category: "Brand Identity", blurb: "Enter focus. Stay in flow. KYO is the switch that helps you take control of your attention and step into your best state of work.", tags: ["Identity", "Brand", "Focus"], href: "https://www.behance.net/gallery/249820935/KYO" },
+  { id: "ignite", title: "IGNITE", year: "2024", category: "Brand Identity", blurb: "A German dessert brand identity — premium, structured, and recognizable, built for adults with a sense of fame grounded in realism.", tags: ["Identity", "Logo", "Brand"], href: "https://www.behance.net/gallery/211579151/IGNITE-LOGO-DESIGN-German-Desert-Brand" },
+  { id: "greenpulse", title: "GreenPulse", year: "2024", category: "Brand Identity", blurb: "An identity for a brand where technology and sustainability coexist — innovative solutions that minimize waste and promote eco-friendly practices.", tags: ["Identity", "Sustainable"], href: "https://www.behance.net/gallery/207895769/GreenPulse-Logo-Design" },
+  { id: "street-spice", title: "Street Spice", year: "2024", category: "Brand Identity", blurb: "A vibrant fast-food identity for an authentic Mumbai street food chain — quality, authenticity, and a modern twist on the everyday.", tags: ["Identity", "F&B"], href: "https://www.behance.net/gallery/206123275/Street-Spice-Logo-Design" },
 ];
 
 function Archive() {
