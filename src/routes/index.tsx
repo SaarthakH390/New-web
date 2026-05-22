@@ -499,6 +499,35 @@ function Disciplines() {
 }
 
 function Contact() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+
+  const onSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!name.trim() || !email.trim() || !message.trim()) return;
+    setStatus("sending");
+    try {
+      const res = await fetch("https://formsubmit.co/ajax/sarthakkhumbe@gmail.com", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name,
+          email,
+          message,
+          _subject: `390 — new transmission from ${name}`,
+          _template: "table",
+        }),
+      });
+      if (!res.ok) throw new Error("network");
+      setStatus("sent");
+      setName(""); setEmail(""); setMessage("");
+    } catch {
+      setStatus("error");
+    }
+  };
+
   return (
     <section id="contact" className="relative py-32 md:py-48 px-5 md:px-10 overflow-hidden">
       <div className="absolute inset-0 pointer-events-none">
@@ -515,6 +544,48 @@ function Contact() {
         <p className="mt-10 max-w-xl text-base md:text-lg text-muted-foreground leading-relaxed">
           Open to brand identity collaborations, freelance design work, and slow conversations about visual systems. Reach out through any channel below.
         </p>
+
+        <form onSubmit={onSubmit} className="mt-16 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 border-t border-border pt-10" noValidate>
+          <div className="md:col-span-5 space-y-6">
+            <div>
+              <label htmlFor="c-name" className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground block mb-2">Name</label>
+              <input
+                id="c-name" type="text" required maxLength={120} value={name} onChange={(e) => setName(e.target.value)}
+                className="w-full bg-transparent border-b border-border focus:border-signal outline-none py-3 font-display text-xl text-foreground placeholder:text-foreground/30 transition-colors"
+                placeholder="Your name"
+              />
+            </div>
+            <div>
+              <label htmlFor="c-email" className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground block mb-2">Email</label>
+              <input
+                id="c-email" type="email" required maxLength={200} value={email} onChange={(e) => setEmail(e.target.value)}
+                className="w-full bg-transparent border-b border-border focus:border-signal outline-none py-3 font-display text-xl text-foreground placeholder:text-foreground/30 transition-colors"
+                placeholder="you@domain.com"
+              />
+            </div>
+          </div>
+          <div className="md:col-span-7 flex flex-col">
+            <label htmlFor="c-message" className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground block mb-2">Message</label>
+            <textarea
+              id="c-message" required maxLength={2000} rows={6} value={message} onChange={(e) => setMessage(e.target.value)}
+              className="w-full flex-1 bg-transparent border border-border focus:border-signal outline-none p-4 font-display text-lg text-foreground placeholder:text-foreground/30 transition-colors resize-none"
+              placeholder="Tell me about the project, the feeling, the ambition…"
+            />
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
+              <div className="font-mono text-[10px] uppercase tracking-[0.3em] min-h-[1em]">
+                {status === "sending" && <span className="text-muted-foreground">● transmitting…</span>}
+                {status === "sent" && <span className="text-signal">● signal transmitted successfully.</span>}
+                {status === "error" && <span className="text-destructive">● transmission failed — try email instead.</span>}
+              </div>
+              <button
+                type="submit" disabled={status === "sending"}
+                className="group inline-flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.3em] bg-foreground text-background px-6 py-4 hover:bg-signal transition-colors disabled:opacity-50"
+              >
+                {status === "sending" ? "Sending" : "Transmit"} <span className="group-hover:translate-x-1 transition-transform">→</span>
+              </button>
+            </div>
+          </div>
+        </form>
 
         <div className="mt-16">
           <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground mb-4 border-t border-border pt-5">
