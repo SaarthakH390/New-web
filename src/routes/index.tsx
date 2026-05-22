@@ -1,11 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform, AnimatePresence } from "motion/react";
-import portrait from "@/assets/portrait.png";
-import workIgnite from "@/assets/ignite.png";
-import workObsys from "@/assets/work-obsys.jpg";
-import workNull from "@/assets/work-null.jpg";
-import workEthos from "@/assets/work-ethos.jpg";
+
+const portrait = "https://res.cloudinary.com/dejsjr4bq/image/upload/v1779430843/PFP_2_2-min_so9h9o.webp";
+const workKyo = "https://res.cloudinary.com/dejsjr4bq/image/upload/v1779429934/Artboard_6_k9vipm.webp";
+const workIgnite = "https://res.cloudinary.com/dejsjr4bq/image/upload/v1779429901/a228b6211579151.6725b90f2853f_wd8jrf.webp";
+const workGreenPulse = "https://res.cloudinary.com/dejsjr4bq/image/upload/v1779429910/13745d207895769.66e5506392610_rv8r0v.webp";
+const workStreetSpice = "https://res.cloudinary.com/dejsjr4bq/image/upload/v1779429928/4d0b91206123275.66c700aee1c6b_afb1dh.webp";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -75,15 +76,15 @@ const DISCIPLINES = [
   "Experimental Web Design",
   "Visual Systems",
   "UI / UX Design",
+  "Web Design",
   "Branding",
-  "Web Experiences",
 ];
 
 const FEATURED = [
-  { id: "ignite", title: "IGNITE", category: "Brand Identity", blurb: "A bold brand identity inspired by heat, energy, movement, and modern desert aesthetics — sharp typography, powerful contrast, and a premium contemporary identity language.", href: "https://www.behance.net/gallery/211579151/IGNITE-LOGO-DESIGN-German-Desert-Brand", image: workIgnite },
-  { id: "obsys", title: "Obsys", category: "Identity System", blurb: "An identity system exploring controlled chaos and digital mythology.", href: "https://www.behance.net/saarthagaming", image: workObsys },
-  { id: "null-theory", title: "Null Theory", category: "Creative Direction", blurb: "A visual essay on absence, signal loss, and the architecture of silence.", href: "https://www.behance.net/saarthagaming", image: workNull },
-  { id: "ethos", title: "Ethos", category: "Brand World", blurb: "A philosophical brand world built on restraint, repetition, and ritual.", href: "https://www.behance.net/saarthagaming", image: workEthos },
+  { id: "kyo", title: "KYO", category: "Brand Identity", blurb: "Enter focus. Stay in flow. KYO is the switch that helps you take control of your attention and step into your best state of work.", href: "https://www.behance.net/gallery/249820935/KYO", image: workKyo },
+  { id: "ignite", title: "IGNITE", category: "Brand Identity", blurb: "Identity for a German dessert brand — premium, structured, recognizable. Made for adults, built around fame grounded in realism.", href: "https://www.behance.net/gallery/211579151/IGNITE-LOGO-DESIGN-German-Desert-Brand", image: workIgnite },
+  { id: "greenpulse", title: "GreenPulse", category: "Brand Identity", blurb: "An identity for a brand where technology and sustainability coexist — built to minimize waste, conserve energy, and promote eco-friendly practices.", href: "https://www.behance.net/gallery/207895769/GreenPulse-Logo-Design", image: workGreenPulse },
+  { id: "street-spice", title: "Street Spice", category: "Brand Identity", blurb: "A vibrant fast-food identity for an authentic Mumbai street food chain — quality, authenticity, and a modern twist on the everyday.", href: "https://www.behance.net/gallery/206123275/Street-Spice-Logo-Design", image: workStreetSpice },
 ];
 
 function Intro({ onDone }: { onDone: () => void }) {
