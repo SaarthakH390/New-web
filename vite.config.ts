@@ -1,6 +1,34 @@
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
+import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+import { nitro } from "nitro/vite";
 
 export default defineConfig({
-  plugins: [react()],
-})
+  cloudflare: false,
+  tanstackStart: {
+    pages: [{ path: "/" }, { path: "/archive" }],
+    prerender: {
+      enabled: true,
+      crawlLinks: false,
+      concurrency: 2,
+    },
+    spa: {
+      enabled: false,
+    },
+    sitemap: {
+      enabled: false,
+    },
+  },
+  vite: {
+    plugins: [
+      nitro({
+        preset: "vercel",
+        vercel: {
+          entryFormat: "node",
+        },
+      }),
+    ],
+    build: {
+      target: "es2022",
+      sourcemap: false,
+    },
+  },
+});

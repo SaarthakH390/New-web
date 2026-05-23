@@ -1,12 +1,23 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { motion, useScroll, useTransform, AnimatePresence } from "motion/react";
+import { motion, useReducedMotion, useScroll, useTransform, AnimatePresence } from "motion/react";
 
 const portrait = "https://res.cloudinary.com/dejsjr4bq/image/upload/v1779430843/PFP_2_2-min_so9h9o.webp";
 const workKyo = "https://res.cloudinary.com/dejsjr4bq/image/upload/v1779429934/Artboard_6_k9vipm.webp";
 const workIgnite = "https://res.cloudinary.com/dejsjr4bq/image/upload/v1779429901/a228b6211579151.6725b90f2853f_wd8jrf.webp";
 const workGreenPulse = "https://res.cloudinary.com/dejsjr4bq/image/upload/v1779429910/13745d207895769.66e5506392610_rv8r0v.webp";
 const workStreetSpice = "https://res.cloudinary.com/dejsjr4bq/image/upload/v1779429928/4d0b91206123275.66c700aee1c6b_afb1dh.webp";
+const CLOUDINARY_WIDTHS = [640, 960, 1280, 1600] as const;
+
+function cloudinaryImage(src: string, width: number) {
+  return src.includes("/upload/")
+    ? src.replace("/upload/", `/upload/f_auto,q_auto,w_${width}/`)
+    : src;
+}
+
+function cloudinarySrcSet(src: string, widths: readonly number[] = CLOUDINARY_WIDTHS) {
+  return widths.map((width) => `${cloudinaryImage(src, width)} ${width}w`).join(", ");
+}
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -89,32 +100,55 @@ const FEATURED = [
 
 function Intro({ onDone }: { onDone: () => void }) {
   const line = INTRO_LINE;
-  const [progress, setProgress] = useState(0);
+  const progressBarRef = useRef<HTMLDivElement>(null);
+  const progressLabelRef = useRef<HTMLSpanElement>(null);
+  const reduceMotion = useReducedMotion();
+
   useEffect(() => {
     let raf = 0;
+    let doneTimer: ReturnType<typeof setTimeout> | undefined;
     const start = performance.now();
-    const dur = 2600;
+    const duration = 2600;
+
+    const updateProgress = (progress: number) => {
+      if (progressBarRef.current) progressBarRef.current.style.width = `${progress * 100}%`;
+      if (progressLabelRef.current) {
+        progressLabelRef.current.textContent = `${Math.floor(progress * 100).toString().padStart(3, "0")}%`;
+      }
+    };
+
+    if (reduceMotion) {
+      updateProgress(1);
+      doneTimer = setTimeout(onDone, 200);
+      return () => {
+        if (doneTimer) clearTimeout(doneTimer);
+      };
+    }
+
     const tick = (t: number) => {
-      const p = Math.min(1, (t - start) / dur);
-      setProgress(p);
+      const p = Math.min(1, (t - start) / duration);
+      updateProgress(p);
       if (p < 1) raf = requestAnimationFrame(tick);
-      else setTimeout(onDone, 500);
+      else doneTimer = setTimeout(onDone, 500);
     };
     raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [onDone]);
+    return () => {
+      cancelAnimationFrame(raf);
+      if (doneTimer) clearTimeout(doneTimer);
+    };
+  }, [onDone, reduceMotion]);
 
   return (
     <motion.div
       initial={{ opacity: 1 }}
       exit={{ opacity: 0, filter: "blur(20px)" }}
-      transition={{ duration: 0.6 }}
+      transition={{ duration: reduceMotion ? 0.2 : 0.6 }}
       className="fixed inset-0 z-[200] flex flex-col items-center justify-center bg-background scanlines overflow-hidden"
     >
-      <div className="absolute inset-x-0 top-6 flex items-center justify-between px-6 font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
+      <div className="absolute inset-x-0 top-6 grid grid-cols-2 gap-4 px-5 font-mono text-[10px] uppercase tracking-[0.24em] text-muted-foreground sm:grid-cols-3 sm:px-6 sm:tracking-[0.3em]">
         <span>390 — saarthak humbe</span>
-        <span className="text-signal">● now loading</span>
-        <span>mumbai, india</span>
+        <span className="text-right text-signal sm:text-center">● now loading</span>
+        <span className="hidden text-right sm:block">mumbai, india</span>
       </div>
 
       <div className="text-center px-6">
@@ -124,7 +158,7 @@ function Intro({ onDone }: { onDone: () => void }) {
         <motion.h1
           initial={{ opacity: 0, y: 20, filter: "blur(10px)" }}
           animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-          transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: reduceMotion ? 0.2 : 1.2, ease: [0.22, 1, 0.36, 1] }}
           className="font-display text-2xl md:text-4xl lg:text-5xl font-light max-w-3xl mx-auto leading-tight tracking-tight"
         >
           “{line}”
@@ -134,10 +168,10 @@ function Intro({ onDone }: { onDone: () => void }) {
       <div className="absolute bottom-10 inset-x-0 px-6">
         <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground mb-2">
           <span>entering 390</span>
-          <span>{Math.floor(progress * 100).toString().padStart(3, "0")}%</span>
+          <span ref={progressLabelRef}>000%</span>
         </div>
         <div className="h-px w-full bg-border relative overflow-hidden">
-          <div className="absolute inset-y-0 left-0 bg-signal" style={{ width: `${progress * 100}%` }} />
+          <div ref={progressBarRef} className="absolute inset-y-0 left-0 bg-signal" style={{ width: "0%" }} />
         </div>
       </div>
     </motion.div>
@@ -167,10 +201,13 @@ function Nav() {
 
 function Hero() {
   const [idx, setIdx] = useState(0);
+  const reduceMotion = useReducedMotion();
+
   useEffect(() => {
+    if (reduceMotion) return;
     const t = setInterval(() => setIdx((i) => (i + 1) % ROTATING.length), 3800);
     return () => clearInterval(t);
-  }, []);
+  }, [reduceMotion]);
   const heading = ROTATING[idx];
 
   return (
@@ -215,10 +252,10 @@ function Hero() {
           <AnimatePresence mode="wait">
             <motion.span
               key={heading}
-              initial={{ opacity: 0, y: 40, filter: "blur(12px)" }}
+              initial={reduceMotion ? false : { opacity: 0, y: 40, filter: "blur(12px)" }}
               animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              exit={{ opacity: 0, y: -40, filter: "blur(12px)" }}
-              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              exit={reduceMotion ? undefined : { opacity: 0, y: -40, filter: "blur(12px)" }}
+              transition={{ duration: reduceMotion ? 0 : 0.7, ease: [0.22, 1, 0.36, 1] }}
               className="block"
             >
               {heading}
@@ -312,10 +349,13 @@ function About() {
             <div className="relative aspect-[4/5] overflow-hidden border border-border bg-card">
               <img
                 src={portrait}
+                srcSet={cloudinarySrcSet(portrait)}
+                sizes="(min-width: 768px) 34vw, 90vw"
                 alt="Portrait of Saarthak Humbe — designer, 390"
                 width={1024}
                 height={1280}
                 loading="lazy"
+                decoding="async"
                 className="absolute inset-0 w-full h-full object-cover grayscale-[40%] contrast-110"
                 style={{ filter: "grayscale(40%) contrast(1.08) saturate(0.9)" }}
               />
@@ -370,11 +410,14 @@ function ProjectCard({ p, i }: { p: typeof FEATURED[number]; i: number }) {
     >
       <div className="relative aspect-[4/5] overflow-hidden bg-background">
         <img
-          src={p.image}
+          src={cloudinaryImage(p.image, 960)}
+          srcSet={cloudinarySrcSet(p.image)}
+          sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
           alt={`${p.title} — ${p.category} project thumbnail by Saarthak Humbe`}
           width={1024}
           height={1280}
           loading="lazy"
+          decoding="async"
           className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent" />
@@ -425,9 +468,10 @@ function Work() {
 
 function ManifestoLine({ text, i }: { text: string; i: number }) {
   const ref = useRef<HTMLDivElement>(null);
+  const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const x = useTransform(scrollYProgress, [0, 1], i % 2 ? [60, -60] : [-60, 60]);
-  const opacity = useTransform(scrollYProgress, [0, 0.3, 0.7, 1], [0.2, 1, 1, 0.2]);
+  const x = useTransform(scrollYProgress, [0, 1], reduceMotion ? [0, 0] : i % 2 ? [60, -60] : [-60, 60]);
+  const opacity = useTransform(scrollYProgress, [0, 0.3, 0.7, 1], reduceMotion ? [1, 1, 1, 1] : [0.2, 1, 1, 0.2]);
   return (
     <motion.div ref={ref} style={{ x, opacity }} className="border-b border-border py-6 md:py-8 overflow-hidden">
       <div className="font-display font-medium text-[9vw] md:text-[7vw] leading-[0.95] tracking-tight whitespace-nowrap">
@@ -478,14 +522,14 @@ function Disciplines() {
           <div className="md:col-span-8">
             <ul className="divide-y divide-border border-y border-border font-mono">
               {DISCIPLINES.map((d, i) => (
-                <li key={d} className="group flex items-center justify-between py-5 md:py-6 cursor-default">
+                <li key={d} className="group flex flex-col gap-3 py-5 cursor-default sm:flex-row sm:items-center sm:justify-between md:py-6">
                   <div className="flex items-center gap-6">
                     <span className="text-[11px] uppercase tracking-[0.3em] text-muted-foreground">0{i + 1}</span>
                     <span className="font-display text-2xl md:text-3xl font-medium tracking-tight text-foreground group-hover:text-signal transition-colors">
                       {d}
                     </span>
                   </div>
-                  <span className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground group-hover:text-signal transition-colors">
+                  <span className="pl-12 text-[10px] uppercase tracking-[0.3em] text-muted-foreground group-hover:text-signal transition-colors sm:pl-0">
                     available →
                   </span>
                 </li>
@@ -604,12 +648,12 @@ function Contact() {
                   href={s.href}
                   {...(s.external ? { target: "_blank", rel: "noreferrer noopener" } : {})}
                   aria-label={`${s.label}: ${s.value}`}
-                  className="group relative flex items-baseline justify-between border-b border-border/60 py-6 md:py-8 hover:border-signal transition-colors"
+                  className="group relative flex min-w-0 flex-col gap-2 border-b border-border/60 py-6 hover:border-signal transition-colors sm:flex-row sm:items-baseline sm:justify-between md:py-8"
                 >
                   <span className="font-mono text-[10px] md:text-[11px] uppercase tracking-[0.3em] text-muted-foreground group-hover:text-signal transition-colors">
                     {s.label}
                   </span>
-                  <span className="font-display text-xl md:text-3xl tracking-tight text-foreground group-hover:text-signal group-hover:translate-x-[-6px] transition-all duration-500">
+                  <span className="min-w-0 break-all font-display text-xl tracking-tight text-foreground transition-all duration-500 group-hover:text-signal sm:break-normal sm:text-right sm:group-hover:translate-x-[-6px] md:text-3xl">
                     {s.value} <span className="opacity-50 ml-2">↗</span>
                   </span>
                 </a>
@@ -652,11 +696,12 @@ function CinematicCursor() {
   const ringRef = useRef<HTMLDivElement>(null);
   const labelRef = useRef<HTMLSpanElement>(null);
   const [enabled, setEnabled] = useState(false);
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
     if (typeof window === "undefined") return;
     const fine = window.matchMedia("(pointer: fine)").matches;
-    if (!fine) return;
+    if (!fine || reduceMotion) return;
     setEnabled(true);
     document.documentElement.style.cursor = "none";
 
@@ -686,7 +731,7 @@ function CinematicCursor() {
       window.removeEventListener("mousemove", onMove);
       document.documentElement.style.cursor = "";
     };
-  }, []);
+  }, [reduceMotion]);
 
   if (!enabled) return null;
   return (
@@ -707,11 +752,19 @@ function Index() {
   const [ready, setReady] = useState(false);
   useEffect(() => {
     if (typeof window === "undefined") return;
-    if (sessionStorage.getItem("390-intro-seen")) setReady(true);
+    try {
+      if (sessionStorage.getItem("390-intro-seen")) setReady(true);
+    } catch {
+      setReady(true);
+    }
   }, []);
 
   const handleDone = () => {
-    sessionStorage.setItem("390-intro-seen", "1");
+    try {
+      sessionStorage.setItem("390-intro-seen", "1");
+    } catch {
+      // Ignore storage-denied browsers; the intro should still resolve.
+    }
     setReady(true);
   };
 

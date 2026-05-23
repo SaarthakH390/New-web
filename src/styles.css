@@ -109,6 +109,12 @@
     scroll-behavior: smooth;
   }
 
+  input,
+  textarea,
+  select {
+    cursor: auto;
+  }
+
   ::selection {
     background: var(--signal);
     color: var(--background);
@@ -127,6 +133,7 @@
     content: "";
     position: fixed;
     inset: 0;
+    contain: paint;
     pointer-events: none;
     z-index: 100;
     opacity: 0.08;
@@ -139,6 +146,7 @@
     content: "";
     position: absolute;
     inset: 0;
+    contain: paint;
     pointer-events: none;
     background: repeating-linear-gradient(
       to bottom,
@@ -156,6 +164,7 @@
 
   .marquee-track {
     animation: marquee 40s linear infinite;
+    will-change: transform;
   }
   @keyframes marquee {
     from { transform: translateX(0); }
@@ -170,5 +179,36 @@
     93% { opacity: 0.4; }
     94% { opacity: 1; }
     96% { opacity: 0.7; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+
+    .marquee-track {
+      animation: none;
+      transform: none;
+      will-change: auto;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .grain::before {
+      opacity: 0.055;
+    }
+
+    .scanlines::after {
+      opacity: 0.75;
+    }
   }
 }
