@@ -553,7 +553,7 @@ function Contact() {
     if (!name.trim() || !email.trim() || !message.trim()) return;
     setStatus("sending");
     try {
-      const res = await fetch("https://formsubmit.co/ajax/sarthakkhumbe@gmail.com", {
+      const res = await fetch("https://formsubmit.co/ajax/saarthakkhumbe@gmail.com", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
