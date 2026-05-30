@@ -4787,7 +4787,7 @@ const Route2 = createFileRoute("/")({
           addressLocality: "Mumbai",
           addressCountry: "IN"
         },
-        email: "sarthakkhumbe@gmail.com",
+        email: "saarthakhumbe@gmail.com",
         sameAs: ["https://www.instagram.com/saarthak.design/", "https://www.youtube.com/channel/UCP7JoU8EVxl6XAF-ILGunSA", "https://www.behance.net/saarthagaming", "https://linkedin.com/in/saarthak-humbe-4662253a0"],
         knowsAbout: ["Brand Identity", "Visual Systems", "Experimental Web Design", "UI/UX Design", "Logo Design", "Cinematic Brand Design"]
       })

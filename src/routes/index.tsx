@@ -637,7 +637,7 @@ function Contact() {
           </div>
           <ul className="grid grid-cols-1">
             {[
-              { label: "Email", value: "sarthakkhumbe@gmail.com", href: "mailto:sarthakkhumbe@gmail.com", external: false },
+              { label: "Email", value: "saarthakhumbe@gmail.com", href: "mailto:saarthakhumbe@gmail.com", external: false },
               { label: "Instagram", value: "@saarthak.design", href: "https://www.instagram.com/saarthak.design/", external: true },
               { label: "Behance", value: "behance.net/saarthagaming", href: "https://www.behance.net/saarthagaming", external: true },
               { label: "YouTube", value: "youtube.com/@390", href: "https://www.youtube.com/channel/UCP7JoU8EVxl6XAF-ILGunSA", external: true },

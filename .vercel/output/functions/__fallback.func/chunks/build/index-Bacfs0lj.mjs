@@ -1310,7 +1310,7 @@ function Contact() {
     if (!name.trim() || !email.trim() || !message.trim()) return;
     setStatus("sending");
     try {
-      const res = await fetch("https://formsubmit.co/ajax/sarthakkhumbe@gmail.com", {
+      const res = await fetch("https://formsubmit.co/ajax/saarthakhumbe@gmail.com", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -1377,8 +1377,8 @@ function Contact() {
         /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground mb-4 border-t border-border pt-5", children: "channels" }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("ul", { className: "grid grid-cols-1", children: [{
           label: "Email",
-          value: "sarthakkhumbe@gmail.com",
-          href: "mailto:sarthakkhumbe@gmail.com",
+          value: "saarthakhumbe@gmail.com",
+          href: "mailto:saarthakhumbe@gmail.com",
           external: false
         }, {
           label: "Instagram",
