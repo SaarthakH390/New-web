@@ -29,10 +29,10 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "390 — Saarthak Humbe / Brand Identity Designer" },
       { property: "og:description", content: "Mumbai-based brand identity and visual designer creating cinematic digital experiences and emotionally immersive visual identities." },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://gpt-390.lovable.app/" },
+      { property: "og:url", content: "https://390ai.lovable.app/" },
     ],
     links: [
-      { rel: "canonical", href: "https://gpt-390.lovable.app/" },
+      { rel: "canonical", href: "https://390ai.lovable.app/" },
     ],
     scripts: [
       {
@@ -42,7 +42,7 @@ export const Route = createFileRoute("/")({
           "@type": "Person",
           name: "Saarthak Humbe",
           alternateName: "390",
-          url: "https://gpt-390.lovable.app/",
+          url: "https://390ai.vercel.app/",
           jobTitle: "Brand Identity Designer",
           description: "Mumbai-based brand identity and visual designer creating cinematic digital experiences, modern branding systems, and emotionally immersive visual identities.",
           address: { "@type": "PostalAddress", addressLocality: "Mumbai", addressCountry: "IN" },
