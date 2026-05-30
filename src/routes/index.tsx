@@ -46,7 +46,7 @@ export const Route = createFileRoute("/")({
           jobTitle: "Brand Identity Designer",
           description: "Mumbai-based brand identity and visual designer creating cinematic digital experiences, modern branding systems, and emotionally immersive visual identities.",
           address: { "@type": "PostalAddress", addressLocality: "Mumbai", addressCountry: "IN" },
-          email: "sarthakkhumbe@gmail.com",
+          email: "saarthakkhumbe@gmail.com",
           sameAs: [
             "https://www.instagram.com/saarthak.design/",
             "https://www.youtube.com/channel/UCP7JoU8EVxl6XAF-ILGunSA",
