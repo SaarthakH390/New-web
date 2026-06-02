@@ -23,7 +23,7 @@ export const Route = createFileRoute("/")({
   component: Index,
   head: () => ({
     meta: [
-      { title: "390— Saarthak Humbe / Brand Idenity Designer, Mumbai"}
+      { title: "Saarthak's Portfolio"},
       { name: "description", content: "Saarthak Humbe (390) is a Mumbai-based brand identity and visual designer creating cinematic digital experiences, modern branding systems, and emotionally immersive visual identities." },
       { name: "keywords", content: "Saarthak Humbe, 390, Brand Identity Designer, Graphic Designer Mumbai, Experimental Web Designer, Visual Identity Designer, Freelance Designer, Logo Designer, Visual Systems Designer, UI UX Designer, Cinematic Brand Design" },
       { property: "og:title", content: "390 — Saarthak Humbe / Brand Identity Designer" },
