@@ -4,9 +4,20 @@ import { nitro } from "nitro/vite";
 export default defineConfig({
   cloudflare: false,
   tanstackStart: {
-    pages: [{ path: "/" }, { path: "/archive" }],
+    pages: [
+      { path: "/" },
+      { path: "/work" },
+      { path: "/about" },
+      { path: "/photography" },
+      { path: "/services" },
+      { path: "/services/brand-identity" },
+      { path: "/services/logo-design" },
+      { path: "/services/packaging-design" },
+      { path: "/services/poster-design" },
+      { path: "/contact" },
+    ],
     prerender: {
-      enabled: true,
+      enabled: process.platform !== "win32",
       crawlLinks: false,
       concurrency: 2,
     },
