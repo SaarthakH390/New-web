@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /api/
 
-Sitemap: https://gpt-390.lovable.app/sitemap.xml
+Sitemap: https://390ai.vercel.app/sitemap.xml

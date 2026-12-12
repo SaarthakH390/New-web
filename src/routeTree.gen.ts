@@ -9,43 +9,23 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as WorkRouteImport } from './routes/work'
-import { Route as PhotographyRouteImport } from './routes/photography'
-import { Route as ContactRouteImport } from './routes/contact'
-import { Route as ArchiveRouteImport } from './routes/archive'
-import { Route as AboutRouteImport } from './routes/about'
-import { Route as SplatRouteImport } from './routes/$'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ServicesIndexRouteImport } from './routes/services/index'
-import { Route as ServicesPosterDesignRouteImport } from './routes/services/poster-design'
-import { Route as ServicesPackagingDesignRouteImport } from './routes/services/packaging-design'
-import { Route as ServicesLogoDesignRouteImport } from './routes/services/logo-design'
-import { Route as ServicesBrandIdentityRouteImport } from './routes/services/brand-identity'
+import { Route as SplatRouteImport } from './routes/$'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as ArchiveRouteImport } from './routes/archive'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as PhotographyRouteImport } from './routes/photography'
+import { Route as WorkRouteImport } from './routes/work'
 import { Route as ApiContactRouteImport } from './routes/api/contact'
+import { Route as ServicesIndexRouteImport } from './routes/services/index'
+import { Route as ServicesBrandIdentityRouteImport } from './routes/services/brand-identity'
+import { Route as ServicesLogoDesignRouteImport } from './routes/services/logo-design'
+import { Route as ServicesPackagingDesignRouteImport } from './routes/services/packaging-design'
+import { Route as ServicesPosterDesignRouteImport } from './routes/services/poster-design'
 
-const WorkRoute = WorkRouteImport.update({
-  id: '/work',
-  path: '/work',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PhotographyRoute = PhotographyRouteImport.update({
-  id: '/photography',
-  path: '/photography',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ContactRoute = ContactRouteImport.update({
-  id: '/contact',
-  path: '/contact',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ArchiveRoute = ArchiveRouteImport.update({
-  id: '/archive',
-  path: '/archive',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AboutRoute = AboutRouteImport.update({
-  id: '/about',
-  path: '/about',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SplatRoute = SplatRouteImport.update({
@@ -53,9 +33,34 @@ const SplatRoute = SplatRouteImport.update({
   path: '/$',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArchiveRoute = ArchiveRouteImport.update({
+  id: '/archive',
+  path: '/archive',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PhotographyRoute = PhotographyRouteImport.update({
+  id: '/photography',
+  path: '/photography',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkRoute = WorkRouteImport.update({
+  id: '/work',
+  path: '/work',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiContactRoute = ApiContactRouteImport.update({
+  id: '/api/contact',
+  path: '/api/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServicesIndexRoute = ServicesIndexRouteImport.update({
@@ -63,14 +68,9 @@ const ServicesIndexRoute = ServicesIndexRouteImport.update({
   path: '/services/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ServicesPosterDesignRoute = ServicesPosterDesignRouteImport.update({
-  id: '/services/poster-design',
-  path: '/services/poster-design',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ServicesPackagingDesignRoute = ServicesPackagingDesignRouteImport.update({
-  id: '/services/packaging-design',
-  path: '/services/packaging-design',
+const ServicesBrandIdentityRoute = ServicesBrandIdentityRouteImport.update({
+  id: '/services/brand-identity',
+  path: '/services/brand-identity',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServicesLogoDesignRoute = ServicesLogoDesignRouteImport.update({
@@ -78,14 +78,14 @@ const ServicesLogoDesignRoute = ServicesLogoDesignRouteImport.update({
   path: '/services/logo-design',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ServicesBrandIdentityRoute = ServicesBrandIdentityRouteImport.update({
-  id: '/services/brand-identity',
-  path: '/services/brand-identity',
+const ServicesPackagingDesignRoute = ServicesPackagingDesignRouteImport.update({
+  id: '/services/packaging-design',
+  path: '/services/packaging-design',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiContactRoute = ApiContactRouteImport.update({
-  id: '/api/contact',
-  path: '/api/contact',
+const ServicesPosterDesignRoute = ServicesPosterDesignRouteImport.update({
+  id: '/services/poster-design',
+  path: '/services/poster-design',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -201,39 +201,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/work': {
-      id: '/work'
-      path: '/work'
-      fullPath: '/work'
-      preLoaderRoute: typeof WorkRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/photography': {
-      id: '/photography'
-      path: '/photography'
-      fullPath: '/photography'
-      preLoaderRoute: typeof PhotographyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/contact': {
-      id: '/contact'
-      path: '/contact'
-      fullPath: '/contact'
-      preLoaderRoute: typeof ContactRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/archive': {
-      id: '/archive'
-      path: '/archive'
-      fullPath: '/archive'
-      preLoaderRoute: typeof ArchiveRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/about': {
-      id: '/about'
-      path: '/about'
-      fullPath: '/about'
-      preLoaderRoute: typeof AboutRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/$': {
@@ -243,11 +215,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SplatRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/archive': {
+      id: '/archive'
+      path: '/archive'
+      fullPath: '/archive'
+      preLoaderRoute: typeof ArchiveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/photography': {
+      id: '/photography'
+      path: '/photography'
+      fullPath: '/photography'
+      preLoaderRoute: typeof PhotographyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/work': {
+      id: '/work'
+      path: '/work'
+      fullPath: '/work'
+      preLoaderRoute: typeof WorkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/contact': {
+      id: '/api/contact'
+      path: '/api/contact'
+      fullPath: '/api/contact'
+      preLoaderRoute: typeof ApiContactRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services/': {
@@ -257,18 +264,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/services/poster-design': {
-      id: '/services/poster-design'
-      path: '/services/poster-design'
-      fullPath: '/services/poster-design'
-      preLoaderRoute: typeof ServicesPosterDesignRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/services/packaging-design': {
-      id: '/services/packaging-design'
-      path: '/services/packaging-design'
-      fullPath: '/services/packaging-design'
-      preLoaderRoute: typeof ServicesPackagingDesignRouteImport
+    '/services/brand-identity': {
+      id: '/services/brand-identity'
+      path: '/services/brand-identity'
+      fullPath: '/services/brand-identity'
+      preLoaderRoute: typeof ServicesBrandIdentityRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services/logo-design': {
@@ -278,18 +278,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesLogoDesignRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/services/brand-identity': {
-      id: '/services/brand-identity'
-      path: '/services/brand-identity'
-      fullPath: '/services/brand-identity'
-      preLoaderRoute: typeof ServicesBrandIdentityRouteImport
+    '/services/packaging-design': {
+      id: '/services/packaging-design'
+      path: '/services/packaging-design'
+      fullPath: '/services/packaging-design'
+      preLoaderRoute: typeof ServicesPackagingDesignRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/contact': {
-      id: '/api/contact'
-      path: '/api/contact'
-      fullPath: '/api/contact'
-      preLoaderRoute: typeof ApiContactRouteImport
+    '/services/poster-design': {
+      id: '/services/poster-design'
+      path: '/services/poster-design'
+      fullPath: '/services/poster-design'
+      preLoaderRoute: typeof ServicesPosterDesignRouteImport
       parentRoute: typeof rootRouteImport
     }
   }

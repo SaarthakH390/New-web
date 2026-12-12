@@ -1,4 +1,0 @@
-const tsrStartManifest = () => ({ routes: { __root__: { filePath: "C:/Users/ASUS/Documents/Codex/2026-05-22/github-plugin-github-openai-curated-i/website.ai/src/routes/__root.tsx", children: ["/", "/archive"], assets: void 0, preloads: ["/assets/index-jqShm6z7.js"] }, "/": { filePath: "C:/Users/ASUS/Documents/Codex/2026-05-22/github-plugin-github-openai-curated-i/website.ai/src/routes/index.tsx", children: void 0, assets: void 0, preloads: ["/assets/index-CfUIBltF.js", "/assets/proxy-yxWMV_sZ.js"] }, "/archive": { filePath: "C:/Users/ASUS/Documents/Codex/2026-05-22/github-plugin-github-openai-curated-i/website.ai/src/routes/archive.tsx", children: void 0, assets: void 0, preloads: ["/assets/archive-IHDbm0aX.js", "/assets/proxy-yxWMV_sZ.js"] } }, clientEntry: "/assets/index-jqShm6z7.js" });
-export {
-  tsrStartManifest
-};

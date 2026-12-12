@@ -1,20 +1,39 @@
 # 390 — Saarthak Humbe
 
-> Saarthak Humbe (390) is a 17-year-old brand identity and visual designer based in Mumbai, India, building cinematic digital experiences, modern branding systems, and emotionally immersive visual identities.
+> 390 is the personal graphic design portfolio and evolving creative identity of Saarthak Humbe, based in Mumbai, Maharashtra, India.
 
-390 is the creative practice of Saarthak Humbe. The work spans brand identity, visual systems, experimental web design, logo design, and UI/UX — for founders, studios, and personal brands. Available for freelance projects.
+## Identity & Background
+- Name: Saarthak Humbe
+- Portfolio Name: 390 (originated as a random number that became part of an ongoing personal identity)
+- Role: Graphic Designer
+- Location: Mumbai, Maharashtra, India
+- Education: First Year, Bachelor of Design (B.Des) in Communication Design at ISDI, Atlas SkillTech University (expected graduation: 2030)
+- Availability: Currently available for select projects.
 
-## Pages
-- [Home](/): Designer introduction, selected work, perspective, disciplines, and contact channels.
-- [Archive](/archive): Full index of brand identity, visual systems, and experimental web projects.
+## Design Disciplines & Services
+- Brand Identity Design: https://390ai.vercel.app/services/brand-identity (Starting at ₹11,000; final scope depends on project requirements)
+- Logo Design: https://390ai.vercel.app/services/logo-design (Enquire for pricing)
+- Packaging Design: https://390ai.vercel.app/services/packaging-design (Enquire for pricing)
+- Poster Design: https://390ai.vercel.app/services/poster-design (Enquire for pricing)
+- Graphic Design & Visual Communication
 
-## Selected Work
-- [IGNITE — Brand Identity](https://www.behance.net/gallery/211579151/IGNITE-LOGO-DESIGN-German-Desert-Brand): Bold identity inspired by heat, energy, and modern desert aesthetics.
-- [Behance Portfolio](https://www.behance.net/saarthagaming): Complete project archive.
+## Website Pages
+- Home: https://390ai.vercel.app/
+- Work: https://390ai.vercel.app/work
+- About: https://390ai.vercel.app/about
+- Photography: https://390ai.vercel.app/photography
+- Services Overview: https://390ai.vercel.app/services
+- Contact: https://390ai.vercel.app/contact
 
-## Channels
-- Email: saarthakhumbe@gmail.com
-- Instagram: https://www.instagram.com/saarthak.design/
+## Selected Portfolio Projects (Behance)
+- KYO (Brand Identity, 2025): https://www.behance.net/gallery/249820935/KYO
+- IGNITE (Brand Identity, 2024): https://www.behance.net/gallery/211579151/IGNITE-LOGO-DESIGN-German-Desert-Brand
+- GreenPulse (Brand Identity, 2024): https://www.behance.net/gallery/207895769/GreenPulse-Logo-Design
+- Street Spice (Brand Identity, 2024): https://www.behance.net/gallery/206123275/Street-Spice-Logo-Design
+
+## Contact & Social Profiles
+- Email: saarthak.design@gmail.com
 - Behance: https://www.behance.net/saarthagaming
-- YouTube: https://www.youtube.com/channel/UCP7JoU8EVxl6XAF-ILGunSA
+- Instagram: https://www.instagram.com/saarthak.design/
 - LinkedIn: https://linkedin.com/in/saarthak-humbe-4662253a0
+- YouTube: https://www.youtube.com/channel/UCP7JoU8EVxl6XAF-ILGunSA
